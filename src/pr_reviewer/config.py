@@ -29,12 +29,12 @@ def _i(name: str, default: int) -> int:
 
 @dataclass
 class Settings:
-    model: str = "claude-sonnet-5-5"
+    model: str = "nvidia/nemotron-3-ultra-550b-a55b:free"
     # model id used with --backend openrouter (OpenRouter's naming: provider/model)
-    openrouter_model: str = "anthropic/claude-sonnet-5.5"
+    openrouter_model: str = "nvidia/nemotron-3-ultra-550b-a55b:free"
     # USD per million tokens; used only for budget accounting. Override to match your model's price list.
-    price_in_per_mtok: float = 3.0
-    price_out_per_mtok: float = 15.0
+    price_in_per_mtok: float = 0.0
+    price_out_per_mtok: float = 0.0
     # --- ceilings (per review) ---
     max_cost_usd: float = 0.50
     max_seconds: float = 180.0
