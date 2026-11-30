@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "ts_s01_bulk_create_unvalidated_status#1",
+      "path": "app/api/issues/bulk/route.ts",
+      "line": 15,
+      "span": 1,
+      "category": "correctness",
+      "severity": "high",
+      "rule": "STATUS-001"
+    }
+  ]
+}

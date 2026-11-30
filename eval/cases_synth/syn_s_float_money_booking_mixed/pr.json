@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1038,
+  "title": "Add booking line items",
+  "body": "Adds booking support. Also touches ticket code.",
+  "author": "dev",
+  "head_sha": "syn0038",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

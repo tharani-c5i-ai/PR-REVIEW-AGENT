@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "syn_s_pii_email_shipment_mixed#1",
+      "path": "app/api/routes.py",
+      "line": 20,
+      "span": 1,
+      "category": "privacy",
+      "severity": "high",
+      "rule": "STD-005"
+    }
+  ]
+}

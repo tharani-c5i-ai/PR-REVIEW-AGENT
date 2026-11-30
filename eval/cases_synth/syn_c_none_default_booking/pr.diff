@@ -1,0 +1,21 @@
+diff --git a/app/domain/booking_tags.py b/app/domain/booking_tags.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/booking_tags.py
+@@ -0,0 +1,6 @@
++"""Booking tagging."""
++from typing import Optional
++
++
++def merge_booking_tags(base: dict, extra: Optional[dict] = None) -> dict:
++    return {**base, **(extra or {})}
+diff --git a/tests/test_booking_tags.py b/tests/test_booking_tags.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_booking_tags.py
+@@ -0,0 +1,5 @@
++from app.domain.booking_tags import merge_booking_tags
++
++
++def test_merge_booking_tags():
++    assert merge_booking_tags({'a': 1}, {'b': 2}) == {'a': 1, 'b': 2}

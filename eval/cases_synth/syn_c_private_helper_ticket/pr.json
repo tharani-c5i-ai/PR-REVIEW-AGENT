@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1052,
+  "title": "Add ticket private helper",
+  "body": "Adds ticket support.",
+  "author": "dev",
+  "head_sha": "syn0052",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

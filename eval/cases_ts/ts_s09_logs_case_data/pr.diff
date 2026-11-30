@@ -1,0 +1,11 @@
+diff --git a/lib/store.ts b/lib/store.ts
+--- a/lib/store.ts
++++ b/lib/store.ts
+@@ -26,6 +26,7 @@
+       createdAt: new Date().toISOString(),
+     };
+     this.issues.set(issue.id, issue);
++    console.log("created case", issue.id, issue.title, issue.description);
+     return issue;
+   }
+ 

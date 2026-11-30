@@ -1,0 +1,10 @@
+{
+  "repo": "tharani-c5i-ai/c5i_02",
+  "number": 2005,
+  "title": "Add credit bureau lookup config",
+  "body": "Config for the upcoming credit bureau integration. Ran `npm run typecheck`.",
+  "author": "dev",
+  "head_sha": "ts0005",
+  "base_sha": "base0000",
+  "base_ref": "master"
+}

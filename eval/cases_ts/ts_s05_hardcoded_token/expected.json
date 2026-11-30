@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "holdout",
+  "defects": [
+    {
+      "id": "ts_s05_hardcoded_token#1",
+      "path": "lib/config.ts",
+      "line": 2,
+      "span": 1,
+      "category": "security",
+      "severity": "critical",
+      "rule": "SEC-001"
+    }
+  ]
+}

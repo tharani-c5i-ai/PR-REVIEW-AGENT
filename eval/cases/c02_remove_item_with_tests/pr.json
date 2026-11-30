@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 16,
+  "title": "Add remove_item",
+  "body": "Lets callers drop all lines for a SKU.",
+  "author": "dev",
+  "head_sha": "head0016",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

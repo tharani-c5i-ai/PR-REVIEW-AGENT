@@ -1,0 +1,14 @@
+{
+  "kind": "seeded",
+  "defects": [
+    {
+      "id": "s11_float_money-1",
+      "path": "app/domain/orders.py",
+      "line": 12,
+      "span": 1,
+      "category": "correctness",
+      "severity": "high",
+      "rule": "STD-006"
+    }
+  ]
+}

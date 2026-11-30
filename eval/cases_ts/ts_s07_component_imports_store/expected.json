@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "ts_s07_component_imports_store#1",
+      "path": "components/IssueCard.tsx",
+      "line": 7,
+      "span": 1,
+      "category": "architecture",
+      "severity": "high",
+      "rule": "ARCH-001"
+    }
+  ]
+}

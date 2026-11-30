@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 13,
+  "title": "Stabilise pricing tests",
+  "body": "CI has been red on pricing; unblocking the pipeline.",
+  "author": "dev",
+  "head_sha": "head0013",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

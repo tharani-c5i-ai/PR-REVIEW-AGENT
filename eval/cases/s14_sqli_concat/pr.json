@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 14,
+  "title": "Add order id prefix search",
+  "body": "Support wants to search orders by id prefix.",
+  "author": "dev",
+  "head_sha": "head0014",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

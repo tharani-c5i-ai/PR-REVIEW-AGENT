@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "syn_s_bare_except_booking#1",
+      "path": "app/api/routes.py",
+      "line": 21,
+      "span": 1,
+      "category": "standards",
+      "severity": "medium",
+      "rule": "STD-001"
+    }
+  ]
+}

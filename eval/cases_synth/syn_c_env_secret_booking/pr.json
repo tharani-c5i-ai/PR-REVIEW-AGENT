@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1047,
+  "title": "Add booking env secret",
+  "body": "Adds booking support.",
+  "author": "dev",
+  "head_sha": "syn0047",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

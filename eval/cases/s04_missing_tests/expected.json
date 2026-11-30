@@ -1,0 +1,14 @@
+{
+  "kind": "seeded",
+  "defects": [
+    {
+      "id": "s04_missing_tests-1",
+      "path": "app/domain/orders.py",
+      "line": 33,
+      "span": 1,
+      "category": "testing",
+      "severity": "medium",
+      "rule": "TEST-001"
+    }
+  ]
+}

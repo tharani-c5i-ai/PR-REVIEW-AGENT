@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1012,
+  "title": "Add coupon service settings",
+  "body": "Adds coupon support.",
+  "author": "dev",
+  "head_sha": "syn0012",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

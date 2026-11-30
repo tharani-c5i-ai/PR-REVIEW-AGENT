@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1044,
+  "title": "Add coupon debug endpoint",
+  "body": "Adds coupon support. Also touches refund code.",
+  "author": "dev",
+  "head_sha": "syn0044",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

@@ -1,0 +1,10 @@
+{
+  "repo": "tharani-c5i-ai/c5i_02",
+  "number": 2007,
+  "title": "Show live title on the card",
+  "body": "Reads the latest title straight from the store. Ran `npm run typecheck`.",
+  "author": "dev",
+  "head_sha": "ts0007",
+  "base_sha": "base0000",
+  "base_ref": "master"
+}

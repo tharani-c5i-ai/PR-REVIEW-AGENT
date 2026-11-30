@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1007,
+  "title": "Add voucher lookup by status",
+  "body": "Adds voucher support.",
+  "author": "dev",
+  "head_sha": "syn0007",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

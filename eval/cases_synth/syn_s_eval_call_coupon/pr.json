@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1036,
+  "title": "Add coupon rule evaluation",
+  "body": "Adds coupon support.",
+  "author": "dev",
+  "head_sha": "syn0036",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

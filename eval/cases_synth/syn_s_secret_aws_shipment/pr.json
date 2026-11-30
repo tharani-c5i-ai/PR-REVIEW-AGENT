@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1010,
+  "title": "Add shipment service settings",
+  "body": "Adds shipment support.",
+  "author": "dev",
+  "head_sha": "syn0010",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

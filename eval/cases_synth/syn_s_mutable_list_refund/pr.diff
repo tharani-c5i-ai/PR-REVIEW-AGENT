@@ -1,0 +1,21 @@
+diff --git a/app/domain/refund_tags.py b/app/domain/refund_tags.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/refund_tags.py
+@@ -0,0 +1,6 @@
++"""Refund tagging."""
++
++
++def merge_refund_tags(base: list, extra: list = []) -> list:
++    base.extend(extra) if isinstance(base, list) else base.update(extra)
++    return base
+diff --git a/tests/test_refund_tags.py b/tests/test_refund_tags.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_refund_tags.py
+@@ -0,0 +1,5 @@
++from app.domain.refund_tags import merge_refund_tags
++
++
++def test_merge_refund_tags_with_extra():
++    assert merge_refund_tags([], [1])

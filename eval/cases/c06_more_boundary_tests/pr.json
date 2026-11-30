@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 20,
+  "title": "Add boundary tests for bulk discount",
+  "body": "Tests only.",
+  "author": "dev",
+  "head_sha": "head0020",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

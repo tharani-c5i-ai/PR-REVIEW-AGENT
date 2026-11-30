@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "holdout",
+  "defects": [
+    {
+      "id": "syn_s_pii_email_invoice#1",
+      "path": "app/api/routes.py",
+      "line": 20,
+      "span": 1,
+      "category": "privacy",
+      "severity": "high",
+      "rule": "STD-005"
+    }
+  ]
+}

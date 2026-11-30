@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1005,
+  "title": "Add refund lookup by status",
+  "body": "Adds refund support.",
+  "author": "dev",
+  "head_sha": "syn0005",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

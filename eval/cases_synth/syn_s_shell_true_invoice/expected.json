@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "syn_s_shell_true_invoice#1",
+      "path": "app/infra/invoice_export.py",
+      "line": 6,
+      "span": 1,
+      "category": "security",
+      "severity": "high",
+      "rule": "SEC-003"
+    }
+  ]
+}

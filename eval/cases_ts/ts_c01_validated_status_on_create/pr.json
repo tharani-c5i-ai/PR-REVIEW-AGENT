@@ -1,0 +1,10 @@
+{
+  "repo": "tharani-c5i-ai/c5i_02",
+  "number": 2012,
+  "title": "Validate status when creating a card",
+  "body": "Rejects unknown statuses on POST /api/issues using STATUSES. Ran `npm run typecheck`.",
+  "author": "dev",
+  "head_sha": "ts0012",
+  "base_sha": "base0000",
+  "base_ref": "master"
+}

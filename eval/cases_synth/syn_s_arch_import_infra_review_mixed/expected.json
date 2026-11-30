@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "syn_s_arch_import_infra_review_mixed#1",
+      "path": "app/domain/reviews.py",
+      "line": 2,
+      "span": 1,
+      "category": "architecture",
+      "severity": "high",
+      "rule": "ARCH-001"
+    }
+  ]
+}

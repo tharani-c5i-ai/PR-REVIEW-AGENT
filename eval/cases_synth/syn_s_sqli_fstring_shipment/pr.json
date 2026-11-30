@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1002,
+  "title": "Add shipment lookup by status",
+  "body": "Adds shipment support.",
+  "author": "dev",
+  "head_sha": "syn0002",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

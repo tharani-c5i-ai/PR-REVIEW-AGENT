@@ -1,0 +1,30 @@
+diff --git a/app/domain/voucher_lines.py b/app/domain/voucher_lines.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/voucher_lines.py
+@@ -0,0 +1,13 @@
++"""Voucher line items."""
++from dataclasses import dataclass
++from decimal import Decimal
++
++
++@dataclass
++class VoucherLine:
++    sku: str
++    quantity: int
++    price: Decimal
++
++    def total(self) -> Decimal:
++        return self.price * self.quantity
+diff --git a/tests/test_voucher_lines.py b/tests/test_voucher_lines.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_voucher_lines.py
+@@ -0,0 +1,7 @@
++from decimal import Decimal
++
++from app.domain.voucher_lines import VoucherLine
++
++
++def test_total():
++    assert VoucherLine('a', 2, Decimal('1.50')).total() == Decimal('3.00')

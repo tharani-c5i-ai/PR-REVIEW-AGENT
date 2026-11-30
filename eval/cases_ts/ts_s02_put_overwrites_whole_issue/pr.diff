@@ -1,0 +1,16 @@
+diff --git a/app/api/issues/[id]/route.ts b/app/api/issues/[id]/route.ts
+--- a/app/api/issues/[id]/route.ts
++++ b/app/api/issues/[id]/route.ts
+@@ -24,3 +24,12 @@
+   if (!ok) return NextResponse.json({ error: "Not found" }, { status: 404 });
+   return new NextResponse(null, { status: 204 });
+ }
++
++export async function PUT(req: Request, { params }: Params) {
++  const { id } = await params;
++  const body = await req.json();
++  const issue = store.get(id);
++  if (!issue) return NextResponse.json({ error: "Not found" }, { status: 404 });
++  Object.assign(issue, body);
++  return NextResponse.json(issue);
++}

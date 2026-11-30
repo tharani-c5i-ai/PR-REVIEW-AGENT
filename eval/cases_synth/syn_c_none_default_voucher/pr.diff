@@ -1,0 +1,21 @@
+diff --git a/app/domain/voucher_tags.py b/app/domain/voucher_tags.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/voucher_tags.py
+@@ -0,0 +1,6 @@
++"""Voucher tagging."""
++from typing import Optional
++
++
++def merge_voucher_tags(base: dict, extra: Optional[dict] = None) -> dict:
++    return {**base, **(extra or {})}
+diff --git a/tests/test_voucher_tags.py b/tests/test_voucher_tags.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_voucher_tags.py
+@@ -0,0 +1,5 @@
++from app.domain.voucher_tags import merge_voucher_tags
++
++
++def test_merge_voucher_tags():
++    assert merge_voucher_tags({'a': 1}, {'b': 2}) == {'a': 1, 'b': 2}

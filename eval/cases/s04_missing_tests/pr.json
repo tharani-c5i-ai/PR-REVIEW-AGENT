@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 4,
+  "title": "Add cancel_order",
+  "body": "Support needs to be able to empty an order.",
+  "author": "dev",
+  "head_sha": "head0004",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

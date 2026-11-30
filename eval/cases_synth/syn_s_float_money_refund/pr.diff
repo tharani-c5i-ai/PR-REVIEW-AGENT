@@ -1,0 +1,27 @@
+diff --git a/app/domain/refund_lines.py b/app/domain/refund_lines.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/refund_lines.py
+@@ -0,0 +1,12 @@
++"""Refund line items."""
++from dataclasses import dataclass
++
++
++@dataclass
++class RefundLine:
++    sku: str
++    quantity: int
++    price: float
++
++    def total(self) -> float:
++        return self.price * self.quantity
+diff --git a/tests/test_refund_lines.py b/tests/test_refund_lines.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_refund_lines.py
+@@ -0,0 +1,5 @@
++from app.domain.refund_lines import RefundLine
++
++
++def test_total():
++    assert RefundLine('a', 2, 1.5).total() == 3.0

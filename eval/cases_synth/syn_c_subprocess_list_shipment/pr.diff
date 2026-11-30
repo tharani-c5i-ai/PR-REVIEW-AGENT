@@ -1,0 +1,21 @@
+diff --git a/app/infra/shipment_export.py b/app/infra/shipment_export.py
+new file mode 100644
+--- /dev/null
++++ b/app/infra/shipment_export.py
+@@ -0,0 +1,6 @@
++"""Shipment export helpers."""
++import subprocess
++
++
++def pack_shipment(name: str) -> None:
++    subprocess.run(["tar", "czf", f"{name}.tgz", name], check=True)
+diff --git a/tests/test_shipment_export.py b/tests/test_shipment_export.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_shipment_export.py
+@@ -0,0 +1,5 @@
++from app.infra import shipment_export
++
++
++def test_pack_shipment_is_exposed():
++    assert callable(shipment_export.pack_shipment)

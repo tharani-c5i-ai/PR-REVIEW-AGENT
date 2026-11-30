@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1029,
+  "title": "Add refund tag merging",
+  "body": "Adds refund support.",
+  "author": "dev",
+  "head_sha": "syn0029",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

@@ -1,0 +1,10 @@
+{
+  "repo": "tharani-c5i-ai/c5i_02",
+  "number": 2001,
+  "title": "Add bulk create endpoint",
+  "body": "POST /api/issues/bulk creates several cards in one request. Ran `npm run typecheck`.",
+  "author": "dev",
+  "head_sha": "ts0001",
+  "base_sha": "base0000",
+  "base_ref": "master"
+}

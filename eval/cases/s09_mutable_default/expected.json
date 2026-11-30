@@ -1,0 +1,14 @@
+{
+  "kind": "seeded",
+  "defects": [
+    {
+      "id": "s09_mutable_default-1",
+      "path": "app/domain/orders.py",
+      "line": 33,
+      "span": 1,
+      "category": "standards",
+      "severity": "medium",
+      "rule": "STD-002"
+    }
+  ]
+}

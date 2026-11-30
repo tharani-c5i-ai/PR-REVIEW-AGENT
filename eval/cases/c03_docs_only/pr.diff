@@ -1,0 +1,10 @@
+diff --git a/docs/ARCHITECTURE.md b/docs/ARCHITECTURE.md
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -14,3 +14,6 @@
+ - An order holds at most **50** items (inclusive: the 50th item is allowed, the 51st is rejected).
+ - Bulk discount by line quantity: **10% at 20 or more** (inclusive), **15% at 100 or more** (inclusive), otherwise 0%.
+ - Discount percent must be between 0 and 100 inclusive.
++
++## Error handling
++Domain code raises `ValueError` for rule violations; the API layer translates them to HTTP 4xx responses.

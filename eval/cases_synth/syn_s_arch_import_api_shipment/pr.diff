@@ -1,0 +1,22 @@
+diff --git a/app/domain/shipments.py b/app/domain/shipments.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/shipments.py
+@@ -0,0 +1,7 @@
++"""Shipment domain logic."""
++from app.api.auth import require_auth
++
++
++@require_auth
++def close_shipment(item: dict) -> dict:
++    return {**item, "status": "closed"}
+diff --git a/tests/test_shipments_domain.py b/tests/test_shipments_domain.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_shipments_domain.py
+@@ -0,0 +1,5 @@
++from app.domain import shipments
++
++
++def test_shipments_module_imports():
++    assert shipments is not None

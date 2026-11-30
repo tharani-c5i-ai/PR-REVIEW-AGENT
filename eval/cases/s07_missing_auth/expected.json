@@ -1,0 +1,14 @@
+{
+  "kind": "seeded",
+  "defects": [
+    {
+      "id": "s07_missing_auth-1",
+      "path": "app/api/routes.py",
+      "line": 17,
+      "span": 2,
+      "category": "security",
+      "severity": "high",
+      "rule": "STD-003"
+    }
+  ]
+}

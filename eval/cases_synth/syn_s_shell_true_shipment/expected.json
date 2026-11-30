@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "holdout",
+  "defects": [
+    {
+      "id": "syn_s_shell_true_shipment#1",
+      "path": "app/infra/shipment_export.py",
+      "line": 6,
+      "span": 1,
+      "category": "security",
+      "severity": "high",
+      "rule": "SEC-003"
+    }
+  ]
+}

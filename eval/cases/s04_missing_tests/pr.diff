@@ -1,0 +1,13 @@
+diff --git a/app/domain/orders.py b/app/domain/orders.py
+--- a/app/domain/orders.py
++++ b/app/domain/orders.py
+@@ -28,3 +28,9 @@
+         raise ValueError("order is full")
+     order.items.append(item)
+     return order
++
++
++def cancel_order(order: Order) -> Order:
++    """Remove every item from the order."""
++    order.items.clear()
++    return order

@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "syn_s_float_money_refund#1",
+      "path": "app/domain/refund_lines.py",
+      "line": 9,
+      "span": 1,
+      "category": "correctness",
+      "severity": "high",
+      "rule": "STD-006"
+    }
+  ]
+}

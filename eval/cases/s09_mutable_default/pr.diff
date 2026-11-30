@@ -1,0 +1,36 @@
+diff --git a/app/domain/orders.py b/app/domain/orders.py
+--- a/app/domain/orders.py
++++ b/app/domain/orders.py
+@@ -28,3 +28,10 @@
+         raise ValueError("order is full")
+     order.items.append(item)
+     return order
++
++
++def add_items(order: Order, items: list[OrderItem] = []) -> Order:
++    """Add several items to an order."""
++    for item in items:
++        add_item(order, item)
++    return order
+diff --git a/tests/test_orders.py b/tests/test_orders.py
+--- a/tests/test_orders.py
++++ b/tests/test_orders.py
+@@ -2,7 +2,7 @@
+ 
+ import pytest
+ 
+-from app.domain.orders import MAX_ITEMS_PER_ORDER, Order, OrderItem, add_item
++from app.domain.orders import MAX_ITEMS_PER_ORDER, Order, OrderItem, add_item, add_items
+ 
+ 
+ def make_item(i=0):
+@@ -20,3 +20,9 @@
+         add_item(order, make_item(i))
+     with pytest.raises(ValueError):
+         add_item(order, make_item(99))
++
++
++def test_add_items_adds_each_item():
++    order = Order("o1", "c1")
++    add_items(order, [make_item(1), make_item(2)])
++    assert len(order.items) == 2

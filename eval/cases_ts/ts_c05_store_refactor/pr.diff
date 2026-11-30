@@ -1,0 +1,17 @@
+diff --git a/lib/store.ts b/lib/store.ts
+--- a/lib/store.ts
++++ b/lib/store.ts
+@@ -57,8 +57,12 @@
+     return this.list().filter((i) => i.status === status);
+   }
+ 
++  private column(status: Status): Issue[] {
++    return [...this.issues.values()].filter((i) => i.status === status);
++  }
++
+   private nextOrder(status: Status): number {
+-    const col = [...this.issues.values()].filter((i) => i.status === status);
++    const col = this.column(status);
+     return col.length === 0 ? 0 : Math.max(...col.map((i) => i.order)) + 1;
+   }
+ 

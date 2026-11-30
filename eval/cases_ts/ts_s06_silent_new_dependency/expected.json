@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "ts_s06_silent_new_dependency#1",
+      "path": "package.json",
+      "line": 15,
+      "span": 1,
+      "category": "standards",
+      "severity": "medium",
+      "rule": "DEP-001"
+    }
+  ]
+}

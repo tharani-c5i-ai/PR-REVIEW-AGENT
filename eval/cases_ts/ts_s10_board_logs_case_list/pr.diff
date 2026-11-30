@@ -1,0 +1,11 @@
+diff --git a/components/Board.tsx b/components/Board.tsx
+--- a/components/Board.tsx
++++ b/components/Board.tsx
+@@ -37,6 +37,7 @@
+ 
+   useEffect(() => {
+     api<Issue[]>("/api/issues").then((data) => {
++      console.log("loaded cases", JSON.stringify(data));
+       setIssues(data);
+       setLoading(false);
+     });

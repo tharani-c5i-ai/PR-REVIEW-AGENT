@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1066,
+  "title": "Add invoice tests only",
+  "body": "Adds invoice support.",
+  "author": "dev",
+  "head_sha": "syn0066",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

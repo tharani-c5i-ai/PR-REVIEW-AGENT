@@ -1,0 +1,11 @@
+diff --git a/app/domain/coupon_lifecycle.py b/app/domain/coupon_lifecycle.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/coupon_lifecycle.py
+@@ -0,0 +1,6 @@
++"""Coupon lifecycle."""
++
++
++def archive_coupon(item: dict) -> dict:
++    """Mark an item archived."""
++    return {**item, "archived": True}

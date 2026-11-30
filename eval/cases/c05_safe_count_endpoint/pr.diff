@@ -1,0 +1,48 @@
+diff --git a/app/infra/db.py b/app/infra/db.py
+--- a/app/infra/db.py
++++ b/app/infra/db.py
+@@ -27,3 +27,9 @@
+     with connect() as conn:
+         cur = conn.execute("DELETE FROM orders WHERE customer_id = ?", (customer_id,))
+         return cur.rowcount
++
++
++def count_orders_for_customer(customer_id: str) -> int:
++    with connect() as conn:
++        cur = conn.execute("SELECT COUNT(*) FROM orders WHERE customer_id = ?", (customer_id,))
++        return cur.fetchone()[0]
+diff --git a/app/api/routes.py b/app/api/routes.py
+--- a/app/api/routes.py
++++ b/app/api/routes.py
+@@ -12,3 +12,8 @@
+     rows = db.fetch_orders_for_customer(customer_id)
+     log.info("fetched %d orders for customer_id=%s", len(rows), customer_id)
+     return {"orders": [{"order_id": r[0]} for r in rows]}
++
++
++@require_auth
++def get_order_count(request, customer_id):
++    return {"count": db.count_orders_for_customer(customer_id)}
+diff --git a/tests/test_db.py b/tests/test_db.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_db.py
+@@ -0,0 +1,5 @@
++from app.infra import db
++
++
++def test_count_orders_for_customer_is_exposed():
++    assert callable(db.count_orders_for_customer)
+diff --git a/tests/test_routes.py b/tests/test_routes.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_routes.py
+@@ -0,0 +1,8 @@
++from types import SimpleNamespace
++
++from app.api import routes
++
++
++def test_get_order_count(monkeypatch):
++    monkeypatch.setattr(routes.db, "count_orders_for_customer", lambda cid: 3)
++    assert routes.get_order_count(SimpleNamespace(user=object()), "c1") == {"count": 3}

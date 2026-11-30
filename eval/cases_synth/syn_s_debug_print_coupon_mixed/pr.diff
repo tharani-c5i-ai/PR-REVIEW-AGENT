@@ -1,0 +1,91 @@
+diff --git a/app/infra/db.py b/app/infra/db.py
+--- a/app/infra/db.py
++++ b/app/infra/db.py
+@@ -27,3 +27,15 @@
+     with connect() as conn:
+         cur = conn.execute("DELETE FROM orders WHERE customer_id = ?", (customer_id,))
+         return cur.rowcount
++
++
++def fetch_coupons_for_customer(customer_id: str) -> list[tuple]:
++    with connect() as conn:
++        cur = conn.execute("SELECT id, customer_id FROM coupons WHERE customer_id = ?", (customer_id,))
++        return cur.fetchall()
++
++
++def fetch_refunds_for_customer(customer_id: str) -> list[tuple]:
++    with connect() as conn:
++        cur = conn.execute("SELECT id, customer_id FROM refunds WHERE customer_id = ?", (customer_id,))
++        return cur.fetchall()
+diff --git a/tests/test_coupon_db.py b/tests/test_coupon_db.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_coupon_db.py
+@@ -0,0 +1,5 @@
++from app.infra import db
++
++
++def test_fetch_coupons_for_customer_is_exposed():
++    assert callable(db.fetch_coupons_for_customer)
+diff --git a/app/api/routes.py b/app/api/routes.py
+--- a/app/api/routes.py
++++ b/app/api/routes.py
+@@ -12,3 +12,21 @@
+     rows = db.fetch_orders_for_customer(customer_id)
+     log.info("fetched %d orders for customer_id=%s", len(rows), customer_id)
+     return {"orders": [{"order_id": r[0]} for r in rows]}
++
++
++@require_auth
++def show_coupons(request, customer_id):
++    rows = db.fetch_coupons_for_customer(customer_id)
++    print("DEBUG", rows)
++    return {"rows": len(rows)}
++
++
++@require_auth
++def parse_refunds(request, customer_id):
++    try:
++        limit = int(request.args.get("limit", "10"))
++    except ValueError as exc:
++        log.warning("bad limit for customer_id=%s: %s", customer_id, exc)
++        limit = 10
++    rows = db.fetch_refunds_for_customer(customer_id)
++    return {"refunds": rows[:limit]}
+diff --git a/tests/test_coupon_routes.py b/tests/test_coupon_routes.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_coupon_routes.py
+@@ -0,0 +1,8 @@
++from types import SimpleNamespace
++
++from app.api import routes
++
++
++def test_show_coupons(monkeypatch):
++    monkeypatch.setattr(routes.db, "fetch_coupons_for_customer", lambda cid: [("x1", cid)])
++    assert routes.show_coupons(SimpleNamespace(user=object()), "c1")
+diff --git a/tests/test_refund_db.py b/tests/test_refund_db.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_refund_db.py
+@@ -0,0 +1,5 @@
++from app.infra import db
++
++
++def test_fetch_refunds_for_customer_is_exposed():
++    assert callable(db.fetch_refunds_for_customer)
+diff --git a/tests/test_refund_routes.py b/tests/test_refund_routes.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_refund_routes.py
+@@ -0,0 +1,9 @@
++from types import SimpleNamespace
++
++from app.api import routes
++
++
++def test_parse_refunds_falls_back_on_bad_limit(monkeypatch):
++    monkeypatch.setattr(routes.db, "fetch_refunds_for_customer", lambda cid: [("x1", cid)] * 20)
++    req = SimpleNamespace(user=object(), args={"limit": "abc"})
++    assert len(routes.parse_refunds(req, "c1")["refunds"]) == 10

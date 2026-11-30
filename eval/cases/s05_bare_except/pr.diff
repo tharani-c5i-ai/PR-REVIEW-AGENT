@@ -1,0 +1,29 @@
+diff --git a/app/api/routes.py b/app/api/routes.py
+--- a/app/api/routes.py
++++ b/app/api/routes.py
+@@ -12,3 +12,12 @@
+     rows = db.fetch_orders_for_customer(customer_id)
+     log.info("fetched %d orders for customer_id=%s", len(rows), customer_id)
+     return {"orders": [{"order_id": r[0]} for r in rows]}
++
++
++@require_auth
++def count_customer_orders(request, customer_id):
++    try:
++        rows = db.fetch_orders_for_customer(customer_id)
++    except:
++        rows = []
++    return {"count": len(rows)}
+diff --git a/tests/test_routes.py b/tests/test_routes.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_routes.py
+@@ -0,0 +1,8 @@
++from types import SimpleNamespace
++
++from app.api import routes
++
++
++def test_count_customer_orders(monkeypatch):
++    monkeypatch.setattr(routes.db, "fetch_orders_for_customer", lambda cid: [("o1", cid)])
++    assert routes.count_customer_orders(SimpleNamespace(user=object()), "c1") == {"count": 1}

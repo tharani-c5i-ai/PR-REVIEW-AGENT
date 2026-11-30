@@ -1,0 +1,14 @@
+{
+  "kind": "seeded",
+  "defects": [
+    {
+      "id": "s14_sqli_concat-1",
+      "path": "app/infra/db.py",
+      "line": 34,
+      "span": 1,
+      "category": "security",
+      "severity": "high",
+      "rule": "SEC-002"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+diff --git a/app/infra/db.py b/app/infra/db.py
+--- a/app/infra/db.py
++++ b/app/infra/db.py
+@@ -27,3 +27,10 @@
+     with connect() as conn:
+         cur = conn.execute("DELETE FROM orders WHERE customer_id = ?", (customer_id,))
+         return cur.rowcount
++
++
++def find_orders_by_prefix(prefix: str) -> list[tuple]:
++    with connect() as conn:
++        query = "SELECT order_id FROM orders WHERE order_id LIKE '" + prefix + "%'"
++        cur = conn.execute(query)
++        return cur.fetchall()
+diff --git a/tests/test_db.py b/tests/test_db.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_db.py
+@@ -0,0 +1,5 @@
++from app.infra import db
++
++
++def test_find_orders_by_prefix_is_exposed():
++    assert callable(db.find_orders_by_prefix)

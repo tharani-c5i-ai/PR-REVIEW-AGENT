@@ -1,0 +1,10 @@
+diff --git a/lib/store.ts b/lib/store.ts
+--- a/lib/store.ts
++++ b/lib/store.ts
+@@ -1,5 +1,6 @@
+ import type { Issue, Status } from "./types";
+ 
++// In-memory only by design: there is no database (see CLAUDE.md and docs/ARCHITECTURE.md).
+ class IssueStore {
+   private issues = new Map<string, Issue>();
+ 

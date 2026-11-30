@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "holdout",
+  "defects": [
+    {
+      "id": "ts_s02_put_overwrites_whole_issue#1",
+      "path": "app/api/issues/[id]/route.ts",
+      "line": 33,
+      "span": 1,
+      "category": "correctness",
+      "severity": "high",
+      "rule": "IMMUT-001"
+    }
+  ]
+}

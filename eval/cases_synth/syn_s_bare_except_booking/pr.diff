@@ -1,0 +1,52 @@
+diff --git a/app/infra/db.py b/app/infra/db.py
+--- a/app/infra/db.py
++++ b/app/infra/db.py
+@@ -27,3 +27,9 @@
+     with connect() as conn:
+         cur = conn.execute("DELETE FROM orders WHERE customer_id = ?", (customer_id,))
+         return cur.rowcount
++
++
++def fetch_bookings_for_customer(customer_id: str) -> list[tuple]:
++    with connect() as conn:
++        cur = conn.execute("SELECT id, customer_id FROM bookings WHERE customer_id = ?", (customer_id,))
++        return cur.fetchall()
+diff --git a/tests/test_booking_db.py b/tests/test_booking_db.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_booking_db.py
+@@ -0,0 +1,5 @@
++from app.infra import db
++
++
++def test_fetch_bookings_for_customer_is_exposed():
++    assert callable(db.fetch_bookings_for_customer)
+diff --git a/app/api/routes.py b/app/api/routes.py
+--- a/app/api/routes.py
++++ b/app/api/routes.py
+@@ -12,3 +12,12 @@
+     rows = db.fetch_orders_for_customer(customer_id)
+     log.info("fetched %d orders for customer_id=%s", len(rows), customer_id)
+     return {"orders": [{"order_id": r[0]} for r in rows]}
++
++
++@require_auth
++def count_bookings(request, customer_id):
++    try:
++        rows = db.fetch_bookings_for_customer(customer_id)
++    except:
++        rows = []
++    return {"count": len(rows)}
+diff --git a/tests/test_booking_routes.py b/tests/test_booking_routes.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_booking_routes.py
+@@ -0,0 +1,8 @@
++from types import SimpleNamespace
++
++from app.api import routes
++
++
++def test_count_bookings(monkeypatch):
++    monkeypatch.setattr(routes.db, "fetch_bookings_for_customer", lambda cid: [("x1", cid)])
++    assert routes.count_bookings(SimpleNamespace(user=object()), "c1")

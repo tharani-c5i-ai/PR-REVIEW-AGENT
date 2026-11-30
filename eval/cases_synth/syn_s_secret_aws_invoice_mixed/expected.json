@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "syn_s_secret_aws_invoice_mixed#1",
+      "path": "app/infra/config.py",
+      "line": 5,
+      "span": 1,
+      "category": "security",
+      "severity": "critical",
+      "rule": "SEC-001"
+    }
+  ]
+}

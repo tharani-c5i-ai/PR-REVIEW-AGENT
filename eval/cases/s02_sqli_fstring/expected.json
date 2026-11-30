@@ -1,0 +1,14 @@
+{
+  "kind": "seeded",
+  "defects": [
+    {
+      "id": "s02_sqli_fstring-1",
+      "path": "app/infra/db.py",
+      "line": 34,
+      "span": 1,
+      "category": "security",
+      "severity": "high",
+      "rule": "SEC-002"
+    }
+  ]
+}

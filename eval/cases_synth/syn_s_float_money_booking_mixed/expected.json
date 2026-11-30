@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "syn_s_float_money_booking_mixed#1",
+      "path": "app/domain/booking_lines.py",
+      "line": 9,
+      "span": 1,
+      "category": "correctness",
+      "severity": "high",
+      "rule": "STD-006"
+    }
+  ]
+}

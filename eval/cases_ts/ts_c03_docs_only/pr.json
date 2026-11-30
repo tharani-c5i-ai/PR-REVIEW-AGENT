@@ -1,0 +1,10 @@
+{
+  "repo": "tharani-c5i-ai/c5i_02",
+  "number": 2014,
+  "title": "Document the status mapping",
+  "body": "Docs only.",
+  "author": "dev",
+  "head_sha": "ts0014",
+  "base_sha": "base0000",
+  "base_ref": "master"
+}

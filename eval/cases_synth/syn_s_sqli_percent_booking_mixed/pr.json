@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1006,
+  "title": "Add booking lookup by status",
+  "body": "Adds booking support. Also touches refund code.",
+  "author": "dev",
+  "head_sha": "syn0006",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

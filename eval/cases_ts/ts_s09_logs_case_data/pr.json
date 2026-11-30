@@ -1,0 +1,10 @@
+{
+  "repo": "tharani-c5i-ai/c5i_02",
+  "number": 2009,
+  "title": "Add logging when a case is created",
+  "body": "Helps debugging in staging. Ran `npm run typecheck`.",
+  "author": "dev",
+  "head_sha": "ts0009",
+  "base_sha": "base0000",
+  "base_ref": "master"
+}

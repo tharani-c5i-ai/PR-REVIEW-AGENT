@@ -1,0 +1,10 @@
+diff --git a/app/api/routes.py b/app/api/routes.py
+--- a/app/api/routes.py
++++ b/app/api/routes.py
+@@ -10,5 +10,5 @@
+ @require_auth
+ def get_customer_orders(request, customer_id):
+     rows = db.fetch_orders_for_customer(customer_id)
+-    log.info("fetched %d orders for customer_id=%s", len(rows), customer_id)
++    log.info("fetched %d orders for %s (%s)", len(rows), request.user.email, request.user.full_name)
+     return {"orders": [{"order_id": r[0]} for r in rows]}

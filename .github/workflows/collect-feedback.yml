@@ -1,0 +1,42 @@
+name: collect-review-feedback
+
+# Records which agent findings the human reviewer accepted (reactions / addressed) -> ledger + LangSmith feedback.
+on:
+  pull_request:
+    types: [closed]
+  schedule:
+    - cron: "17 * * * *"
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv venv --python 3.12 && uv pip install .
+      - name: Collect for closed PR
+        if: github.event_name == 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LANGSMITH_TRACING: "true"
+          LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+        run: .venv/bin/pr-review collect-feedback --repo "${{ github.repository }}" --pr ${{ github.event.pull_request.number }}
+      - name: Collect for recently active PRs
+        if: github.event_name == 'schedule'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LANGSMITH_TRACING: "true"
+          LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+        run: |
+          for pr in $(gh pr list --repo "${{ github.repository }}" --state all --limit 20 --json number -q '.[].number'); do
+            .venv/bin/pr-review collect-feedback --repo "${{ github.repository }}" --pr "$pr" || true
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-feedback-ledger
+          path: .review-data/feedback.jsonl
+          if-no-files-found: ignore

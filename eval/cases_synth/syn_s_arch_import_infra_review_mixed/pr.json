@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1016,
+  "title": "Add review domain module",
+  "body": "Adds review support. Also touches invoice code.",
+  "author": "dev",
+  "head_sha": "syn0016",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

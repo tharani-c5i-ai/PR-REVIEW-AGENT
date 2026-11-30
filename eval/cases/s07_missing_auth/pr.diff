@@ -1,0 +1,25 @@
+diff --git a/app/api/routes.py b/app/api/routes.py
+--- a/app/api/routes.py
++++ b/app/api/routes.py
+@@ -12,3 +12,8 @@
+     rows = db.fetch_orders_for_customer(customer_id)
+     log.info("fetched %d orders for customer_id=%s", len(rows), customer_id)
+     return {"orders": [{"order_id": r[0]} for r in rows]}
++
++
++def delete_customer_orders(request, customer_id):
++    deleted = db.delete_orders_for_customer(customer_id)
++    return {"deleted": deleted}
+diff --git a/tests/test_routes.py b/tests/test_routes.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_routes.py
+@@ -0,0 +1,8 @@
++from types import SimpleNamespace
++
++from app.api import routes
++
++
++def test_delete_customer_orders(monkeypatch):
++    monkeypatch.setattr(routes.db, "delete_orders_for_customer", lambda cid: 2)
++    assert routes.delete_customer_orders(SimpleNamespace(user=object()), "c1") == {"deleted": 2}

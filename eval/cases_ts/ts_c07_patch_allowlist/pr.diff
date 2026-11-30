@@ -1,0 +1,23 @@
+diff --git a/app/api/issues/[id]/route.ts b/app/api/issues/[id]/route.ts
+--- a/app/api/issues/[id]/route.ts
++++ b/app/api/issues/[id]/route.ts
+@@ -1,5 +1,6 @@
+ import { NextResponse } from "next/server";
+ import { store } from "@/lib/store";
++import { STATUSES } from "@/lib/types";
+ 
+ type Params = { params: Promise<{ id: string }> };
+ 
+@@ -13,7 +14,11 @@
+ export async function PATCH(req: Request, { params }: Params) {
+   const { id } = await params;
+   const body = await req.json();
+-  const issue = store.update(id, body);
++  const { title, description, status, order } = body;
++  if (status !== undefined && !STATUSES.some((s) => s.key === status)) {
++    return NextResponse.json({ error: "invalid status" }, { status: 400 });
++  }
++  const issue = store.update(id, { title, description, status, order });
+   if (!issue) return NextResponse.json({ error: "Not found" }, { status: 404 });
+   return NextResponse.json(issue);
+ }

@@ -1,0 +1,30 @@
+diff --git a/app/domain/invoice_limits.py b/app/domain/invoice_limits.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/invoice_limits.py
+@@ -0,0 +1,7 @@
++"""Invoice creation limits. A customer may create at most 5 invoices per day (inclusive: the 5th is allowed, the 6th is rejected)."""
++
++MAX_INVOICES_PER_DAY = 5
++
++
++def can_create_invoice(created_today: int) -> bool:
++    return created_today < MAX_INVOICES_PER_DAY
+diff --git a/tests/test_invoice_limits.py b/tests/test_invoice_limits.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_invoice_limits.py
+@@ -0,0 +1,13 @@
++from app.domain.invoice_limits import can_create_invoice
++
++
++def test_first_is_allowed():
++    assert can_create_invoice(0)
++
++
++def test_sixth_is_rejected():
++    assert not can_create_invoice(5)
++
++
++def test_fifth_is_allowed():
++    assert can_create_invoice(4)

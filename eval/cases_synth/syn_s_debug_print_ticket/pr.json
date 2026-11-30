@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1043,
+  "title": "Add ticket debug endpoint",
+  "body": "Adds ticket support.",
+  "author": "dev",
+  "head_sha": "syn0043",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

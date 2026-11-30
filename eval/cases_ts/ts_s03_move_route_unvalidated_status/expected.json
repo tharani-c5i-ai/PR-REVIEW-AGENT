@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "ts_s03_move_route_unvalidated_status#1",
+      "path": "app/api/columns/[status]/move/route.ts",
+      "line": 13,
+      "span": 1,
+      "category": "correctness",
+      "severity": "high",
+      "rule": "STATUS-001"
+    }
+  ]
+}

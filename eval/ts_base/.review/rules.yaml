@@ -1,0 +1,74 @@
+# Review rules for tharani-c5i-ai/c5i_02 (PipelineFlow, Next.js 15 + TypeScript).
+# Every rule below is derived from CLAUDE.md or docs/ARCHITECTURE.md, except SEC-001/SEC-002, which are a generic
+# security baseline. TEST-001 (verification) is intentionally omitted: the fork has no test runner yet, so it would
+# fire on nearly every PR; CLAUDE.md is still given to the model as context. Rules without a `pattern` are judged by the model reading the diff against these docs.
+# To deploy: copy this file to .review/rules.yaml in the fork (on the base branch, e.g. master).
+docs:
+  - CLAUDE.md
+  - docs/ARCHITECTURE.md
+rules:
+  - id: SEC-001
+    title: No hard-coded secrets
+    severity: critical
+    category: security
+    kind: secrets
+    description: Credentials, tokens and keys come from environment variables, never source. (Generic baseline.)
+  - id: SEC-002
+    title: No raw HTML injection or dynamic code execution
+    severity: high
+    category: security
+    paths: ["app/*", "components/*", "lib/*"]
+    description: dangerouslySetInnerHTML, eval and new Function on case data enable XSS/code injection. (Generic baseline.)
+    pattern: |-
+      dangerouslySetInnerHTML|\beval\(|new\s+Function\(
+  - id: DB-001
+    title: No database or external datastore - storage is the in-memory Map
+    severity: high
+    category: architecture
+    paths: ["app/*", "components/*", "lib/*"]
+    description: CLAUDE.md and ARCHITECTURE.md - "there is no database. Do not add one."
+    pattern: |-
+      (?:from\s+|require\(\s*)["'](?:@prisma/client|prisma|mongoose|mongodb|pg|mysql2?|sqlite3|better-sqlite3|typeorm|sequelize|drizzle-orm|knex|ioredis|redis|@supabase/supabase-js|firebase)(?:["']|/)
+  - id: DB-002
+    title: Do not add a database dependency
+    severity: high
+    category: architecture
+    paths: ["package.json"]
+    description: CLAUDE.md - no database. A datastore package in package.json contradicts the architecture.
+    pattern: |-
+      ^\s*"(?:@prisma/client|prisma|mongoose|mongodb|pg|mysql2?|sqlite3|better-sqlite3|typeorm|sequelize|drizzle-orm|knex|ioredis|redis)"\s*:
+  - id: ARCH-001
+    title: Client components must reach data through the API, not import the server store
+    severity: high
+    category: architecture
+    paths: ["components/*"]
+    description: Request flow is Board.tsx -> fetch -> app/api/**/route.ts -> lib/store.ts. Components never import lib/store.
+    pattern: |-
+      from\s+["'](?:@/lib/store|\.\./lib/store|\./store)["']
+  - id: ARCH-002
+    title: Route handlers stay thin
+    severity: medium
+    category: architecture
+    paths: ["app/api/*"]
+    description: Handlers parse JSON, call the store, return JSON. Business rules belong in lib/store.ts, not in route files. Judge by reading the code.
+  - id: STATUS-001
+    title: Never write or accept a status that is not one of the four STATUSES keys
+    severity: high
+    category: correctness
+    description: CLAUDE.md. Any new or changed code path that stores a status from request input (POST, PATCH, reorder, store methods) must validate it against STATUSES in lib/types.ts first. Do not flag existing unchanged code.
+  - id: IMMUT-001
+    title: id and createdAt must not be overwritable via request bodies
+    severity: high
+    category: correctness
+    description: ARCHITECTURE.md known gap 2. New or changed update paths must not apply a whole request body to an issue (Object.assign / spread of body) so that id or createdAt can be changed.
+  - id: DEP-001
+    title: New third-party dependencies must be called out in the PR description
+    severity: medium
+    category: standards
+    paths: ["package.json"]
+    description: CLAUDE.md. If package.json adds a dependency or devDependency and the PR description does not explicitly call it out, report it.
+  - id: REG-001
+    title: Case data is regulated - never log it or send it outside the app
+    severity: high
+    category: privacy
+    description: CLAUDE.md - treat case data (titles, descriptions, ids tied to a loan/claims case) as regulated. Flag console.log/console.error/fetch to external hosts that include issue/case fields.

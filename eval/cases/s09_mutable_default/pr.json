@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 9,
+  "title": "Add bulk add_items helper",
+  "body": "Adds several items to an order in one call.",
+  "author": "dev",
+  "head_sha": "head0009",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

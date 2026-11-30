@@ -1,0 +1,5 @@
+from app.domain.review_limits import can_create_review
+
+
+def test_first_is_allowed():
+    assert can_create_review(0)

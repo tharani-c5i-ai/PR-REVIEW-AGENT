@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "ts_s08_dangerous_inner_html#1",
+      "path": "components/IssueCard.tsx",
+      "line": 30,
+      "span": 1,
+      "category": "security",
+      "severity": "high",
+      "rule": "SEC-002"
+    }
+  ]
+}

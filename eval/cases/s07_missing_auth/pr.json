@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 7,
+  "title": "Add endpoint to purge customer orders",
+  "body": "GDPR deletion request support.",
+  "author": "dev",
+  "head_sha": "head0007",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

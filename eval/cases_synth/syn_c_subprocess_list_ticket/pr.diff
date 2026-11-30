@@ -1,0 +1,21 @@
+diff --git a/app/infra/ticket_export.py b/app/infra/ticket_export.py
+new file mode 100644
+--- /dev/null
++++ b/app/infra/ticket_export.py
+@@ -0,0 +1,6 @@
++"""Ticket export helpers."""
++import subprocess
++
++
++def pack_ticket(name: str) -> None:
++    subprocess.run(["tar", "czf", f"{name}.tgz", name], check=True)
+diff --git a/tests/test_ticket_export.py b/tests/test_ticket_export.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_ticket_export.py
+@@ -0,0 +1,5 @@
++from app.infra import ticket_export
++
++
++def test_pack_ticket_is_exposed():
++    assert callable(ticket_export.pack_ticket)

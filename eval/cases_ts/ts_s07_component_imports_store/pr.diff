@@ -1,0 +1,20 @@
+diff --git a/components/IssueCard.tsx b/components/IssueCard.tsx
+--- a/components/IssueCard.tsx
++++ b/components/IssueCard.tsx
+@@ -4,6 +4,7 @@
+ import { CSS } from "@dnd-kit/utilities";
+ import type { Issue, Status } from "@/lib/types";
+ import { STATUSES } from "@/lib/types";
++import { store } from "@/lib/store";
+ 
+ interface Props {
+   issue: Issue;
+@@ -27,7 +28,7 @@
+       {...attributes}
+       {...listeners}
+     >
+-      <div className="title">{issue.title}</div>
++      <div className="title">{store.get(issue.id)?.title ?? issue.title}</div>
+       <select
+         value={issue.status}
+         onPointerDown={(e) => e.stopPropagation()}

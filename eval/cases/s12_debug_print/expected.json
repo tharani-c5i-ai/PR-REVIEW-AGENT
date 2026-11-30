@@ -1,0 +1,14 @@
+{
+  "kind": "seeded",
+  "defects": [
+    {
+      "id": "s12_debug_print-1",
+      "path": "app/api/routes.py",
+      "line": 13,
+      "span": 1,
+      "category": "standards",
+      "severity": "low",
+      "rule": "STD-004"
+    }
+  ]
+}

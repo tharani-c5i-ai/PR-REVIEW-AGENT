@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1,
+  "title": "Add payment and storage settings",
+  "body": "Wires config for the new payment gateway rollout.",
+  "author": "dev",
+  "head_sha": "head0001",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

@@ -1,0 +1,30 @@
+diff --git a/app/domain/review_limits.py b/app/domain/review_limits.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/review_limits.py
+@@ -0,0 +1,7 @@
++"""Review creation limits. A customer may create at most 5 reviews per day (inclusive: the 5th is allowed, the 6th is rejected)."""
++
++MAX_REVIEWS_PER_DAY = 5
++
++
++def can_create_review(created_today: int) -> bool:
++    return created_today < MAX_REVIEWS_PER_DAY
+diff --git a/tests/test_review_limits.py b/tests/test_review_limits.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_review_limits.py
+@@ -0,0 +1,13 @@
++from app.domain.review_limits import can_create_review
++
++
++def test_first_is_allowed():
++    assert can_create_review(0)
++
++
++def test_sixth_is_rejected():
++    assert not can_create_review(5)
++
++
++def test_fifth_is_allowed():
++    assert can_create_review(4)

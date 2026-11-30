@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 17,
+  "title": "Clarify error handling in architecture doc",
+  "body": "Docs only.",
+  "author": "dev",
+  "head_sha": "head0017",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

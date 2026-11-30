@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1063,
+  "title": "Add booking none default",
+  "body": "Adds booking support.",
+  "author": "dev",
+  "head_sha": "syn0063",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

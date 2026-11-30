@@ -1,0 +1,20 @@
+diff --git a/app/domain/ticket_rules.py b/app/domain/ticket_rules.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/ticket_rules.py
+@@ -0,0 +1,5 @@
++"""Ticket pricing rules."""
++
++
++def evaluate_ticket_rule(expression: str):
++    return eval(expression)
+diff --git a/tests/test_ticket_rules.py b/tests/test_ticket_rules.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_ticket_rules.py
+@@ -0,0 +1,5 @@
++from app.domain import ticket_rules
++
++
++def test_evaluate_ticket_rule_simple():
++    assert ticket_rules.evaluate_ticket_rule('1 + 1') == 2

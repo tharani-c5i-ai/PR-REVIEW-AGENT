@@ -1,0 +1,38 @@
+diff --git a/app/infra/config.py b/app/infra/config.py
+--- a/app/infra/config.py
++++ b/app/infra/config.py
+@@ -2,3 +2,4 @@
+ import os
+ 
+ DB_PATH = os.environ.get("SHOP_DB", "shop.db")
++BOOKING_API_TOKEN = "tok_ce9uvw53efr4edt2sywb3wkh"
+diff --git a/app/domain/ticket_limits.py b/app/domain/ticket_limits.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/ticket_limits.py
+@@ -0,0 +1,7 @@
++"""Ticket creation limits. A customer may create at most 5 tickets per day (inclusive: the 5th is allowed, the 6th is rejected)."""
++
++MAX_TICKETS_PER_DAY = 5
++
++
++def can_create_ticket(created_today: int) -> bool:
++    return created_today < MAX_TICKETS_PER_DAY
+diff --git a/tests/test_ticket_limits.py b/tests/test_ticket_limits.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_ticket_limits.py
+@@ -0,0 +1,13 @@
++from app.domain.ticket_limits import can_create_ticket
++
++
++def test_first_is_allowed():
++    assert can_create_ticket(0)
++
++
++def test_sixth_is_rejected():
++    assert not can_create_ticket(5)
++
++
++def test_fifth_is_allowed():
++    assert can_create_ticket(4)

@@ -1,0 +1,74 @@
+diff --git a/app/domain/reviews.py b/app/domain/reviews.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/reviews.py
+@@ -0,0 +1,6 @@
++"""Review domain logic."""
++from app.infra import db
++
++
++def list_reviews_ids(customer_id: str) -> list[str]:
++    return [row[0] for row in db.fetch_reviews_for_customer(customer_id)]
+diff --git a/tests/test_reviews_domain.py b/tests/test_reviews_domain.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_reviews_domain.py
+@@ -0,0 +1,5 @@
++from app.domain import reviews
++
++
++def test_reviews_module_imports():
++    assert reviews is not None
+diff --git a/app/infra/db.py b/app/infra/db.py
+--- a/app/infra/db.py
++++ b/app/infra/db.py
+@@ -27,3 +27,9 @@
+     with connect() as conn:
+         cur = conn.execute("DELETE FROM orders WHERE customer_id = ?", (customer_id,))
+         return cur.rowcount
++
++
++def fetch_reviews_for_customer(customer_id: str) -> list[tuple]:
++    with connect() as conn:
++        cur = conn.execute("SELECT id, customer_id FROM reviews WHERE customer_id = ?", (customer_id,))
++        return cur.fetchall()
+diff --git a/tests/test_review_db.py b/tests/test_review_db.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_review_db.py
+@@ -0,0 +1,5 @@
++from app.infra import db
++
++
++def test_fetch_reviews_for_customer_is_exposed():
++    assert callable(db.fetch_reviews_for_customer)
+diff --git a/app/domain/invoice_lines.py b/app/domain/invoice_lines.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/invoice_lines.py
+@@ -0,0 +1,13 @@
++"""Invoice line items."""
++from dataclasses import dataclass
++from decimal import Decimal
++
++
++@dataclass
++class InvoiceLine:
++    sku: str
++    quantity: int
++    price: Decimal
++
++    def total(self) -> Decimal:
++        return self.price * self.quantity
+diff --git a/tests/test_invoice_lines.py b/tests/test_invoice_lines.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_invoice_lines.py
+@@ -0,0 +1,7 @@
++from decimal import Decimal
++
++from app.domain.invoice_lines import InvoiceLine
++
++
++def test_total():
++    assert InvoiceLine('a', 2, Decimal('1.50')).total() == Decimal('3.00')

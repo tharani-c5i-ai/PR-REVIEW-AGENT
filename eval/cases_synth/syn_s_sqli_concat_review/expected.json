@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "syn_s_sqli_concat_review#1",
+      "path": "app/infra/db.py",
+      "line": 34,
+      "span": 1,
+      "category": "security",
+      "severity": "high",
+      "rule": "SEC-002"
+    }
+  ]
+}

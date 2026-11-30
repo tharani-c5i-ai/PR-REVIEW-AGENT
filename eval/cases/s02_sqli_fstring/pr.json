@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 2,
+  "title": "Add order lookup by status",
+  "body": "Lets support filter a customer's orders by status.",
+  "author": "dev",
+  "head_sha": "head0002",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

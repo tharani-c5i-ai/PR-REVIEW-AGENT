@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1039,
+  "title": "Add voucher creation limit",
+  "body": "Adds voucher support.",
+  "author": "dev",
+  "head_sha": "syn0039",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

@@ -1,0 +1,21 @@
+diff --git a/app/domain/booking_tags.py b/app/domain/booking_tags.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/booking_tags.py
+@@ -0,0 +1,6 @@
++"""Booking tagging."""
++
++
++def merge_booking_tags(base: list, extra: list = []) -> list:
++    base.extend(extra) if isinstance(base, list) else base.update(extra)
++    return base
+diff --git a/tests/test_booking_tags.py b/tests/test_booking_tags.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_booking_tags.py
+@@ -0,0 +1,5 @@
++from app.domain.booking_tags import merge_booking_tags
++
++
++def test_merge_booking_tags_with_extra():
++    assert merge_booking_tags([], [1])

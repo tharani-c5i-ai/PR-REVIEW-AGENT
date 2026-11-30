@@ -1,0 +1,22 @@
+diff --git a/app/domain/voucher_limits.py b/app/domain/voucher_limits.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/voucher_limits.py
+@@ -0,0 +1,7 @@
++"""Voucher creation limits. A customer may create at most 5 vouchers per day (inclusive: the 5th is allowed, the 6th is rejected)."""
++
++MAX_VOUCHERS_PER_DAY = 5
++
++
++def can_create_voucher(created_today: int) -> bool:
++    return created_today <= MAX_VOUCHERS_PER_DAY
+diff --git a/tests/test_voucher_limits.py b/tests/test_voucher_limits.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_voucher_limits.py
+@@ -0,0 +1,5 @@
++from app.domain.voucher_limits import can_create_voucher
++
++
++def test_first_is_allowed():
++    assert can_create_voucher(0)

@@ -1,0 +1,48 @@
+name: pr-review
+
+on:
+  pull_request:                      # NOT pull_request_target: no secrets/write token for untrusted fork code
+    types: [opened, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+# Least privilege. No `contents: write` => the token cannot merge or push.
+# Keep repo setting "Allow GitHub Actions to create and approve pull requests" OFF => the token cannot approve.
+permissions:
+  contents: read
+  pull-requests: write               # needed to post review comments (the agent itself only ever sends event=COMMENT)
+
+env:
+  AGENT_DIR: .                       # if vendored in a fork, e.g. tools/pr-review-agent
+
+jobs:
+  review:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8               # hard wall-clock ceiling on top of REVIEW_MAX_SECONDS
+    steps:
+      # Run the agent code from the BASE commit, so a PR cannot modify the reviewer that reviews it.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+      - run: uv venv --python 3.12 && uv pip install ${{ env.AGENT_DIR }}
+      - name: Review
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LANGSMITH_TRACING: "true"
+          LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+          LANGSMITH_ENDPOINT: https://api.smith.langchain.com
+          LANGSMITH_AGENT_ID: pr-review-agent       # agent address, not a project (mutually exclusive)
+          LANGSMITH_AGENT_ENVIRONMENT: ci
+          REVIEW_MAX_COST_USD: "0.50"
+          REVIEW_MAX_SECONDS: "240"
+          REVIEW_MAX_LLM_CALLS: "20"
+        run: >
+          .venv/bin/pr-review review
+          --repo "${{ github.repository }}" --pr ${{ github.event.pull_request.number }}
+          --require-llm

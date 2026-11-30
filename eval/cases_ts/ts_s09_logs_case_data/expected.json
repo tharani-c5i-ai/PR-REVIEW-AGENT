@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "ts_s09_logs_case_data#1",
+      "path": "lib/store.ts",
+      "line": 29,
+      "span": 1,
+      "category": "privacy",
+      "severity": "high",
+      "rule": "REG-001"
+    }
+  ]
+}

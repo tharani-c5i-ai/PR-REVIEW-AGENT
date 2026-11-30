@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "ts_s11_logic_in_route_handler#1",
+      "path": "app/api/issues/[id]/close/route.ts",
+      "line": 13,
+      "span": 3,
+      "category": "architecture",
+      "severity": "medium",
+      "rule": "ARCH-002"
+    }
+  ]
+}

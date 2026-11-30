@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1011,
+  "title": "Add ticket service settings",
+  "body": "Adds ticket support.",
+  "author": "dev",
+  "head_sha": "syn0011",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

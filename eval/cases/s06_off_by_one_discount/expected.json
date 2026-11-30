@@ -1,0 +1,14 @@
+{
+  "kind": "seeded",
+  "defects": [
+    {
+      "id": "s06_off_by_one_discount-1",
+      "path": "app/domain/pricing.py",
+      "line": 14,
+      "span": 1,
+      "category": "correctness",
+      "severity": "high",
+      "rule": "LOGIC-001"
+    }
+  ]
+}

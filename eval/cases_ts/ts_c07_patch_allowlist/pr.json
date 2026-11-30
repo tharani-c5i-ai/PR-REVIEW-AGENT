@@ -1,0 +1,10 @@
+{
+  "repo": "tharani-c5i-ai/c5i_02",
+  "number": 2018,
+  "title": "Only apply known fields on PATCH",
+  "body": "PATCH now picks title/description/status/order and validates status against STATUSES. Ran `npm run typecheck`.",
+  "author": "dev",
+  "head_sha": "ts0018",
+  "base_sha": "base0000",
+  "base_ref": "master"
+}

@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 21,
+  "title": "Extract percent validation helper",
+  "body": "Behaviour-preserving refactor.",
+  "author": "dev",
+  "head_sha": "head0021",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

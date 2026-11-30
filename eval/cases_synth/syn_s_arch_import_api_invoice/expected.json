@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "holdout",
+  "defects": [
+    {
+      "id": "syn_s_arch_import_api_invoice#1",
+      "path": "app/domain/invoices.py",
+      "line": 2,
+      "span": 1,
+      "category": "architecture",
+      "severity": "high",
+      "rule": "ARCH-001"
+    }
+  ]
+}

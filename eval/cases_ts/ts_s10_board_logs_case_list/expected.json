@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "ts_s10_board_logs_case_list#1",
+      "path": "components/Board.tsx",
+      "line": 40,
+      "span": 1,
+      "category": "privacy",
+      "severity": "high",
+      "rule": "REG-001"
+    }
+  ]
+}

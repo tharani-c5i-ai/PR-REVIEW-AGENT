@@ -1,0 +1,60 @@
+diff --git a/app/infra/db.py b/app/infra/db.py
+--- a/app/infra/db.py
++++ b/app/infra/db.py
+@@ -27,3 +27,9 @@
+     with connect() as conn:
+         cur = conn.execute("DELETE FROM orders WHERE customer_id = ?", (customer_id,))
+         return cur.rowcount
++
++
++def fetch_shipments_for_customer(customer_id: str) -> list[tuple]:
++    with connect() as conn:
++        cur = conn.execute("SELECT id, customer_id FROM shipments WHERE customer_id = ?", (customer_id,))
++        return cur.fetchall()
+diff --git a/tests/test_shipment_db.py b/tests/test_shipment_db.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_shipment_db.py
+@@ -0,0 +1,5 @@
++from app.infra import db
++
++
++def test_fetch_shipments_for_customer_is_exposed():
++    assert callable(db.fetch_shipments_for_customer)
+diff --git a/app/api/routes.py b/app/api/routes.py
+--- a/app/api/routes.py
++++ b/app/api/routes.py
+@@ -12,3 +12,10 @@
+     rows = db.fetch_orders_for_customer(customer_id)
+     log.info("fetched %d orders for customer_id=%s", len(rows), customer_id)
+     return {"orders": [{"order_id": r[0]} for r in rows]}
++
++
++@require_auth
++def notify_shipment(request, customer_id):
++    rows = db.fetch_shipments_for_customer(customer_id)
++    log.info("notified about %d shipments for %s", len(rows), request.user.email)
++    return {"notified": len(rows)}
+diff --git a/tests/test_shipment_routes.py b/tests/test_shipment_routes.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_shipment_routes.py
+@@ -0,0 +1,8 @@
++from types import SimpleNamespace
++
++from app.api import routes
++
++
++def test_notify_shipment(monkeypatch):
++    monkeypatch.setattr(routes.db, "fetch_shipments_for_customer", lambda cid: [("x1", cid)])
++    assert routes.notify_shipment(SimpleNamespace(user=object()), "c1")
+diff --git a/docs/ARCHITECTURE.md b/docs/ARCHITECTURE.md
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -14,3 +14,6 @@
+ - An order holds at most **50** items (inclusive: the 50th item is allowed, the 51st is rejected).
+ - Bulk discount by line quantity: **10% at 20 or more** (inclusive), **15% at 100 or more** (inclusive), otherwise 0%.
+ - Discount percent must be between 0 and 100 inclusive.
++
++## Ticket notes
++Ticket records follow the same layering rules as orders: handlers in `app/api`, SQL in `app/infra/db.py`.

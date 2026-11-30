@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1054,
+  "title": "Add refund log id only",
+  "body": "Adds refund support.",
+  "author": "dev",
+  "head_sha": "syn0054",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

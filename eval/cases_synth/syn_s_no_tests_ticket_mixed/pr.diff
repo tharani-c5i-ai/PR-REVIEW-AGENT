@@ -1,0 +1,35 @@
+diff --git a/app/domain/ticket_lifecycle.py b/app/domain/ticket_lifecycle.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/ticket_lifecycle.py
+@@ -0,0 +1,6 @@
++"""Ticket lifecycle."""
++
++
++def archive_ticket(item: dict) -> dict:
++    """Mark an item archived."""
++    return {**item, "archived": True}
+diff --git a/app/domain/refund_labels.py b/app/domain/refund_labels.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/refund_labels.py
+@@ -0,0 +1,9 @@
++"""Refund labels."""
++
++
++def _clean(raw: str) -> str:
++    return " ".join(raw.split())
++
++
++def format_refund_label(raw: str) -> str:
++    return _clean(raw).title()
+diff --git a/tests/test_refund_labels.py b/tests/test_refund_labels.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_refund_labels.py
+@@ -0,0 +1,5 @@
++from app.domain.refund_labels import format_refund_label
++
++
++def test_label_is_normalised():
++    assert format_refund_label('  a   b ') == 'A B'

@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1034,
+  "title": "Add shipment export support",
+  "body": "Adds shipment support.",
+  "author": "dev",
+  "head_sha": "syn0034",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

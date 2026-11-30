@@ -1,0 +1,10 @@
+diff --git a/docs/ARCHITECTURE.md b/docs/ARCHITECTURE.md
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -93,3 +93,6 @@
+ npm run dev        # http://localhost:3000
+ npm run typecheck
+ ```
++
++## Status keys
++The four keys in `STATUSES` (`lib/types.ts`) are the only valid status values everywhere.

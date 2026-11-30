@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1031,
+  "title": "Add voucher tag merging",
+  "body": "Adds voucher support.",
+  "author": "dev",
+  "head_sha": "syn0031",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

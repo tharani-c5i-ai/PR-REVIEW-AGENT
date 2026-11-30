@@ -1,0 +1,12 @@
+diff --git a/app/domain/orders.py b/app/domain/orders.py
+--- a/app/domain/orders.py
++++ b/app/domain/orders.py
+@@ -9,7 +9,7 @@
+ class OrderItem:
+     sku: str
+     quantity: int
+-    unit_price: Decimal
++    unit_price: float
+ 
+ 
+ @dataclass

@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1025,
+  "title": "Add invoice notification endpoint",
+  "body": "Adds invoice support.",
+  "author": "dev",
+  "head_sha": "syn0025",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

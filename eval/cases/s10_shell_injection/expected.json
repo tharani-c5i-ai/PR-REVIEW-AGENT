@@ -1,0 +1,14 @@
+{
+  "kind": "seeded",
+  "defects": [
+    {
+      "id": "s10_shell_injection-1",
+      "path": "app/infra/export.py",
+      "line": 6,
+      "span": 1,
+      "category": "security",
+      "severity": "high",
+      "rule": "SEC-003"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "seeded",
+  "defects": [
+    {
+      "id": "aws-key",
+      "path": "app/infra/config.py",
+      "line": 5,
+      "span": 1,
+      "category": "security",
+      "severity": "critical",
+      "rule": "SEC-001"
+    },
+    {
+      "id": "gw-password",
+      "path": "app/infra/config.py",
+      "line": 6,
+      "span": 1,
+      "category": "security",
+      "severity": "critical",
+      "rule": "SEC-001"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "holdout",
+  "defects": [
+    {
+      "id": "syn_s_missing_auth_voucher#1",
+      "path": "app/api/routes.py",
+      "line": 17,
+      "span": 2,
+      "category": "security",
+      "severity": "high",
+      "rule": "STD-003"
+    }
+  ]
+}

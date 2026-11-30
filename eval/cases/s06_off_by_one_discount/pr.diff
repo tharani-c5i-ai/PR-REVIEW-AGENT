@@ -1,0 +1,11 @@
+diff --git a/app/domain/pricing.py b/app/domain/pricing.py
+--- a/app/domain/pricing.py
++++ b/app/domain/pricing.py
+@@ -11,6 +11,6 @@
+ def bulk_discount_percent(quantity: int) -> int:
+     if quantity >= 100:
+         return 15
+-    if quantity >= 20:
++    if quantity > 20:
+         return 10
+     return 0

@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "holdout",
+  "defects": [
+    {
+      "id": "syn_s_mutable_list_booking#1",
+      "path": "app/domain/booking_tags.py",
+      "line": 4,
+      "span": 1,
+      "category": "standards",
+      "severity": "medium",
+      "rule": "STD-002"
+    }
+  ]
+}

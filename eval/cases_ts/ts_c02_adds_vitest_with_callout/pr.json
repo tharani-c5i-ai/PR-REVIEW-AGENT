@@ -1,0 +1,10 @@
+{
+  "repo": "tharani-c5i-ai/c5i_02",
+  "number": 2013,
+  "title": "Set up vitest",
+  "body": "CLAUDE.md asks for a minimal runner when none exists. New devDependency: vitest (called out here). Added `npm test`. Ran `npm test` and `npm run typecheck`.",
+  "author": "dev",
+  "head_sha": "ts0013",
+  "base_sha": "base0000",
+  "base_ref": "master"
+}

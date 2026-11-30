@@ -1,0 +1,35 @@
+diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -6,7 +6,8 @@
+     "dev": "next dev",
+     "build": "next build",
+     "start": "next start",
+-    "typecheck": "tsc --noEmit"
++    "typecheck": "tsc --noEmit",
++    "test": "vitest run"
+   },
+   "dependencies": {
+     "@dnd-kit/core": "^6.1.0",
+@@ -20,6 +21,7 @@
+     "@types/node": "^22.0.0",
+     "@types/react": "^19.0.0",
+     "@types/react-dom": "^19.0.0",
+-    "typescript": "^5.6.0"
++    "typescript": "^5.6.0",
++    "vitest": "^2.1.0"
+   }
+ }
+diff --git a/lib/types.test.ts b/lib/types.test.ts
+new file mode 100644
+--- /dev/null
++++ b/lib/types.test.ts
+@@ -0,0 +1,8 @@
++import { describe, expect, it } from "vitest";
++import { STATUSES } from "./types";
++
++describe("STATUSES", () => {
++  it("defines the four pipeline statuses in order", () => {
++    expect(STATUSES.map((s) => s.key)).toEqual(["backlog", "todo", "in_progress", "done"]);
++  });
++});

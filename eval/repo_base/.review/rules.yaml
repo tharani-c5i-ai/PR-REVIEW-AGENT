@@ -1,0 +1,100 @@
+docs:
+  - docs/STANDARDS.md
+  - docs/ARCHITECTURE.md
+rules:
+  - id: SEC-001
+    title: No hard-coded secrets
+    severity: critical
+    category: security
+    kind: secrets
+    description: Credentials, tokens and keys come from environment variables or a secret manager, never source.
+  - id: SEC-002
+    title: SQL must be parameterised
+    severity: high
+    category: security
+    paths: ["app/*"]
+    description: Never build SQL with f-strings, concatenation, % or .format - even for values believed safe.
+    pattern: |-
+      execute\(\s*(f["']|.*\.format\(|["'][^"']*["']\s*%)
+  - id: SEC-003
+    title: No shell=True / eval / exec
+    severity: high
+    category: security
+    paths: ["app/*"]
+    description: Running a shell string or evaluating code risks command/code injection.
+    pattern: |-
+      shell\s*=\s*True|\beval\(|\bexec\(
+  - id: ARCH-001
+    title: Domain layer must not import infra or api
+    severity: high
+    category: architecture
+    paths: ["app/domain/*"]
+    description: app/domain is pure business logic; dependencies point inward only (see docs/ARCHITECTURE.md).
+    pattern: |-
+      ^\s*(from|import)\s+app\.(infra|api)
+  - id: ARCH-002
+    title: API layer must not touch the database driver directly
+    severity: medium
+    category: architecture
+    paths: ["app/api/*"]
+    description: All SQL goes through app/infra/db.py.
+    pattern: |-
+      ^\s*(import|from)\s+sqlite3
+  - id: STD-001
+    title: No bare except
+    severity: medium
+    category: standards
+    paths: ["app/*"]
+    description: Catch specific exceptions; bare except hides real failures.
+    pattern: |-
+      ^\s*except\s*:
+  - id: STD-002
+    title: No mutable default arguments
+    severity: medium
+    category: standards
+    paths: ["app/*"]
+    description: Mutable defaults are shared across calls. Use None and create inside the function.
+    pattern: |-
+      def\s+\w+\(.*=\s*(\[\]|\{\}|set\(\))
+  - id: STD-003
+    title: Every HTTP handler must be wrapped in @require_auth
+    severity: high
+    category: security
+    paths: ["app/api/*"]
+    description: Handlers in app/api must be decorated with @require_auth. Judge by reading the code.
+  - id: STD-004
+    title: No print() in application code
+    severity: low
+    category: standards
+    paths: ["app/*"]
+    description: Use the logging module.
+    pattern: |-
+      ^\s*print\(
+  - id: STD-005
+    title: Never log PII
+    severity: high
+    category: privacy
+    description: Do not log emails, names, phone numbers or addresses; log opaque ids only.
+  - id: STD-006
+    title: Money is Decimal, never float
+    severity: high
+    category: correctness
+    description: Floats cannot represent currency exactly.
+  - id: STD-007
+    title: Tests must not be skipped or weakened to get CI green
+    severity: high
+    category: testing
+    description: No new skip/xfail markers and no removed assertions without a linked issue.
+  - id: LOGIC-001
+    title: Business rules in ARCHITECTURE.md must be implemented exactly
+    severity: high
+    category: correctness
+    description: Thresholds and limits (inclusive/exclusive) must match the documented rule.
+  - id: TEST-001
+    title: New public functions need tests in the same PR
+    severity: medium
+    category: testing
+    kind: requires_test
+    test_match: stem
+    paths: ["app/*"]
+    description: Every PR that adds a public function must also change or add a test.

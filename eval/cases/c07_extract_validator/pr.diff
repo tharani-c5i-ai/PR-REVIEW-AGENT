@@ -1,0 +1,18 @@
+diff --git a/app/domain/pricing.py b/app/domain/pricing.py
+--- a/app/domain/pricing.py
++++ b/app/domain/pricing.py
+@@ -2,9 +2,13 @@
+ from decimal import Decimal
+ 
+ 
+-def apply_discount(total: Decimal, percent: int) -> Decimal:
++def _validate_percent(percent: int) -> None:
+     if percent < 0 or percent > 100:
+         raise ValueError("percent must be between 0 and 100")
++
++
++def apply_discount(total: Decimal, percent: int) -> Decimal:
++    _validate_percent(percent)
+     return total * (Decimal(100) - Decimal(percent)) / Decimal(100)
+ 
+ 

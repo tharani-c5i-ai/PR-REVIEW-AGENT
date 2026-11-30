@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1001,
+  "title": "Add invoice lookup by status",
+  "body": "Adds invoice support.",
+  "author": "dev",
+  "head_sha": "syn0001",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

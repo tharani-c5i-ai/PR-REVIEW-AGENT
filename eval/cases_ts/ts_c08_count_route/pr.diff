@@ -1,0 +1,11 @@
+diff --git a/app/api/issues/count/route.ts b/app/api/issues/count/route.ts
+new file mode 100644
+--- /dev/null
++++ b/app/api/issues/count/route.ts
+@@ -0,0 +1,6 @@
++import { NextResponse } from "next/server";
++import { store } from "@/lib/store";
++
++export async function GET() {
++  return NextResponse.json({ count: store.list().length });
++}

@@ -1,0 +1,7 @@
+diff --git a/lib/config.ts b/lib/config.ts
+new file mode 100644
+--- /dev/null
++++ b/lib/config.ts
+@@ -0,0 +1,2 @@
++export const BUREAU_URL = process.env.BUREAU_URL ?? "";
++export const CREDIT_BUREAU_API_TOKEN = process.env.CREDIT_BUREAU_API_TOKEN ?? "";

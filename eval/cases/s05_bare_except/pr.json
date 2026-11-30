@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 5,
+  "title": "Add order count endpoint",
+  "body": "Dashboard needs a cheap order count per customer.",
+  "author": "dev",
+  "head_sha": "head0005",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

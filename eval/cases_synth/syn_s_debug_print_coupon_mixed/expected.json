@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "syn_s_debug_print_coupon_mixed#1",
+      "path": "app/api/routes.py",
+      "line": 20,
+      "span": 1,
+      "category": "standards",
+      "severity": "low",
+      "rule": "STD-004"
+    }
+  ]
+}

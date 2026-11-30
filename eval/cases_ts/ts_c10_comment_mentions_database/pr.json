@@ -1,0 +1,10 @@
+{
+  "repo": "tharani-c5i-ai/c5i_02",
+  "number": 2021,
+  "title": "Clarify storage in a comment",
+  "body": "Comment only. Ran `npm run typecheck`.",
+  "author": "dev",
+  "head_sha": "ts0021",
+  "base_sha": "base0000",
+  "base_ref": "master"
+}

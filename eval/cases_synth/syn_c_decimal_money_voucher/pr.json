@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1056,
+  "title": "Add voucher decimal money",
+  "body": "Adds voucher support.",
+  "author": "dev",
+  "head_sha": "syn0056",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

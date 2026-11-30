@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1032,
+  "title": "Add review tag merging",
+  "body": "Adds review support. Also touches invoice code.",
+  "author": "dev",
+  "head_sha": "syn0032",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

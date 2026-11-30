@@ -1,0 +1,8 @@
+diff --git a/app/infra/config.py b/app/infra/config.py
+--- a/app/infra/config.py
++++ b/app/infra/config.py
+@@ -2,3 +2,4 @@
+ import os
+ 
+ DB_PATH = os.environ.get("SHOP_DB", "shop.db")
++REFUND_API_TOKEN = "tok_u33xtplpft75v2seh60kvj50"

@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1030,
+  "title": "Add booking tag merging",
+  "body": "Adds booking support.",
+  "author": "dev",
+  "head_sha": "syn0030",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

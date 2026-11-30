@@ -1,0 +1,14 @@
+{
+  "kind": "seeded",
+  "defects": [
+    {
+      "id": "s13_skipped_test-1",
+      "path": "tests/test_pricing.py",
+      "line": 17,
+      "span": 1,
+      "category": "testing",
+      "severity": "high",
+      "rule": "STD-007"
+    }
+  ]
+}

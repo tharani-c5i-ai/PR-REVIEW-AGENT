@@ -1,0 +1,22 @@
+diff --git a/app/domain/invoices.py b/app/domain/invoices.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/invoices.py
+@@ -0,0 +1,7 @@
++"""Invoice domain logic."""
++from app.api.auth import require_auth
++
++
++@require_auth
++def close_invoice(item: dict) -> dict:
++    return {**item, "status": "closed"}
+diff --git a/tests/test_invoices_domain.py b/tests/test_invoices_domain.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_invoices_domain.py
+@@ -0,0 +1,5 @@
++from app.domain import invoices
++
++
++def test_invoices_module_imports():
++    assert invoices is not None

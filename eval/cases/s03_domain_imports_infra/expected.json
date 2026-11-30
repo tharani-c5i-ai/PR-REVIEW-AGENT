@@ -1,0 +1,14 @@
+{
+  "kind": "seeded",
+  "defects": [
+    {
+      "id": "s03_domain_imports_infra-1",
+      "path": "app/domain/orders.py",
+      "line": 5,
+      "span": 1,
+      "category": "architecture",
+      "severity": "high",
+      "rule": "ARCH-001"
+    }
+  ]
+}

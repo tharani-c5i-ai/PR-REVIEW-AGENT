@@ -1,0 +1,24 @@
+diff --git a/app/domain/shipment_labels.py b/app/domain/shipment_labels.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/shipment_labels.py
+@@ -0,0 +1,9 @@
++"""Shipment labels."""
++
++
++def _clean(raw: str) -> str:
++    return " ".join(raw.split())
++
++
++def format_shipment_label(raw: str) -> str:
++    return _clean(raw).title()
+diff --git a/tests/test_shipment_labels.py b/tests/test_shipment_labels.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_shipment_labels.py
+@@ -0,0 +1,5 @@
++from app.domain.shipment_labels import format_shipment_label
++
++
++def test_label_is_normalised():
++    assert format_shipment_label('  a   b ') == 'A B'

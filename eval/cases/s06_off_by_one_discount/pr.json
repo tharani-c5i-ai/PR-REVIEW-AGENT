@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 6,
+  "title": "Tidy bulk discount thresholds",
+  "body": "Small cleanup of the bulk discount function.",
+  "author": "dev",
+  "head_sha": "head0006",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

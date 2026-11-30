@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1004,
+  "title": "Add coupon lookup by status",
+  "body": "Adds coupon support. Also touches shipment code.",
+  "author": "dev",
+  "head_sha": "syn0004",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

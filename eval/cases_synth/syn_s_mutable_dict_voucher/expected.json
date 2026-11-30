@@ -1,0 +1,15 @@
+{
+  "kind": "seeded",
+  "split": "dev",
+  "defects": [
+    {
+      "id": "syn_s_mutable_dict_voucher#1",
+      "path": "app/domain/voucher_tags.py",
+      "line": 4,
+      "span": 1,
+      "category": "standards",
+      "severity": "medium",
+      "rule": "STD-002"
+    }
+  ]
+}

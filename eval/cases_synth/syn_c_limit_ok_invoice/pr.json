@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1050,
+  "title": "Add invoice limit ok",
+  "body": "Adds invoice support.",
+  "author": "dev",
+  "head_sha": "syn0050",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

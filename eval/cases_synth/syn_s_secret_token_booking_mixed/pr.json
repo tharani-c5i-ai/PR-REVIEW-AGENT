@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 1014,
+  "title": "Add booking service settings",
+  "body": "Adds booking support. Also touches ticket code.",
+  "author": "dev",
+  "head_sha": "syn0014",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

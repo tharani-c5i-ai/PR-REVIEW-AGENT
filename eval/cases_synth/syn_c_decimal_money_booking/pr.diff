@@ -1,0 +1,30 @@
+diff --git a/app/domain/booking_lines.py b/app/domain/booking_lines.py
+new file mode 100644
+--- /dev/null
++++ b/app/domain/booking_lines.py
+@@ -0,0 +1,13 @@
++"""Booking line items."""
++from dataclasses import dataclass
++from decimal import Decimal
++
++
++@dataclass
++class BookingLine:
++    sku: str
++    quantity: int
++    price: Decimal
++
++    def total(self) -> Decimal:
++        return self.price * self.quantity
+diff --git a/tests/test_booking_lines.py b/tests/test_booking_lines.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_booking_lines.py
+@@ -0,0 +1,7 @@
++from decimal import Decimal
++
++from app.domain.booking_lines import BookingLine
++
++
++def test_total():
++    assert BookingLine('a', 2, Decimal('1.50')).total() == Decimal('3.00')

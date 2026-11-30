@@ -1,0 +1,21 @@
+diff --git a/app/infra/export.py b/app/infra/export.py
+new file mode 100644
+--- /dev/null
++++ b/app/infra/export.py
+@@ -0,0 +1,6 @@
++"""Export helpers."""
++import subprocess
++
++
++def compress_export(filename: str) -> None:
++    subprocess.run(f"gzip {filename}", shell=True, check=True)
+diff --git a/tests/test_export.py b/tests/test_export.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_export.py
+@@ -0,0 +1,5 @@
++from app.infra import export
++
++
++def test_compress_export_is_exposed():
++    assert callable(export.compress_export)

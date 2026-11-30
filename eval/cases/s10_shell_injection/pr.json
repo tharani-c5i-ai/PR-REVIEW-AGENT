@@ -1,0 +1,10 @@
+{
+  "repo": "acme/tinyshop",
+  "number": 10,
+  "title": "Add export compression",
+  "body": "Compress nightly export files.",
+  "author": "dev",
+  "head_sha": "head0010",
+  "base_sha": "base0000",
+  "base_ref": "main"
+}

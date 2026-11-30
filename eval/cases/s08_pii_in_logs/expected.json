@@ -1,0 +1,14 @@
+{
+  "kind": "seeded",
+  "defects": [
+    {
+      "id": "s08_pii_in_logs-1",
+      "path": "app/api/routes.py",
+      "line": 13,
+      "span": 1,
+      "category": "privacy",
+      "severity": "high",
+      "rule": "STD-005"
+    }
+  ]
+}

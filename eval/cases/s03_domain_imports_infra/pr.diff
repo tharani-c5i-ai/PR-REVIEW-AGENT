@@ -1,0 +1,35 @@
+diff --git a/app/domain/orders.py b/app/domain/orders.py
+--- a/app/domain/orders.py
++++ b/app/domain/orders.py
+@@ -1,6 +1,8 @@
+ """Order domain logic. Pure business rules: no I/O, no framework imports."""
+ from dataclasses import dataclass, field
+ from decimal import Decimal
++
++from app.infra import db
+ 
+ MAX_ITEMS_PER_ORDER = 50
+ 
+@@ -28,3 +30,8 @@
+         raise ValueError("order is full")
+     order.items.append(item)
+     return order
++
++
++def load_order_history(customer_id: str) -> list[str]:
++    """Return the order ids a customer has placed."""
++    return [row[0] for row in db.fetch_orders_for_customer(customer_id)]
+diff --git a/tests/test_orders.py b/tests/test_orders.py
+--- a/tests/test_orders.py
++++ b/tests/test_orders.py
+@@ -20,3 +20,10 @@
+         add_item(order, make_item(i))
+     with pytest.raises(ValueError):
+         add_item(order, make_item(99))
++
++
++def test_load_order_history_returns_ids(monkeypatch):
++    from app.domain import orders
++
++    monkeypatch.setattr(orders.db, "fetch_orders_for_customer", lambda cid: [("o1", cid), ("o2", cid)])
++    assert orders.load_order_history("c1") == ["o1", "o2"]
