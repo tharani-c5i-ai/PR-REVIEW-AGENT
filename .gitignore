@@ -5,3 +5,7 @@ __pycache__/
 .review-data/
 .pytest_cache/
 eval/results/
+.env
+.env.local
+.env.*
+!.env.example
