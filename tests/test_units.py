@@ -89,3 +89,10 @@ def test_budget_settle_uses_actual_usage():
 
 def test_secrets_are_redacted_in_output():
     assert "EXAMPLE" not in redact_secrets('KEY = "AKIAIOSFODNN7EXAMPLE"')
+
+
+def test_redaction_keeps_the_variable_name_and_hides_only_the_value():
+    out = redact_secrets('export const CREDIT_BUREAU_API_TOKEN = "cb_8f3a9c1d2e7b4a6f9d0c1e5b";')
+    assert out == 'export const CREDIT_BUREAU_API_TOKEN = "***REDACTED***";'
+    assert redact_secrets("failed with sk-or-v1-0123456789abcdef0123") == "failed with sk-o***REDACTED***"
+    assert "lsv2_pt_" not in redact_secrets("lsv2_pt_0123456789abcdef0123456789ab")

@@ -2,7 +2,8 @@
 from __future__ import annotations
 
 import re
-from typing import Protocol
+import sys
+from typing import Optional, Protocol
 
 from pr_reviewer.github_client import GitHubClient
 from pr_reviewer.models import SEVERITY_RANK, Finding, PRMeta, Severity
@@ -43,25 +44,69 @@ def render_summary(meta: PRMeta, findings: list[Finding], metrics: dict, skipped
     return redact_secrets("\n".join(lines))
 
 
+def render_terminal(meta: PRMeta, findings: list[Finding], extras: Optional[dict] = None) -> str:
+    """Plain-text, ASCII-only review for the terminal: severity, file:line, why, code, fix, failures and metrics."""
+    x = extras or {}
+    m, errors, dropped = x.get("metrics", {}), x.get("llm_errors", []), x.get("dropped", {})
+    skipped = [s for s in x.get("skipped", []) if not s.endswith("llm_error")]
+    backend = x.get("backend", "none")
+    out = [f"PR review: {meta.repo}#{meta.number} - {meta.title}",
+           "Mode: " + ("deterministic checks only (no model)" if backend == "none" else f"model {backend}"),
+           "Nothing was posted to GitHub.", ""]
+    if findings:
+        counts: dict[str, int] = {}
+        for f in findings:
+            counts[f.severity.value] = counts.get(f.severity.value, 0) + 1
+        by_sev = ", ".join(f"{n} {s}" for s, n in sorted(counts.items(), key=lambda kv: SEVERITY_RANK[Severity(kv[0])]))
+        out.append(f"Result: {len(findings)} finding(s): {by_sev}")
+    else:
+        out.append("Result: NO FINDINGS - nothing to report."
+                   + (" (Only the deterministic checks ran; no model was used.)" if backend == "none" else ""))
+    for f in findings:
+        rule = f" | {f.rule_id}" if f.rule_id else ""
+        out += ["", f"[{f.severity.value.upper()}] {f.path}:{f.line}   {f.category.value}{rule}", f"  {f.title}"]
+        if f.explanation.strip():
+            out.append(f"  Why:  {f.explanation.strip()}")
+        if f.evidence.strip():
+            out.append(f"  Code: {f.evidence.strip()[:160]}")
+        if f.suggestion:
+            out.append(f"  Fix:  {f.suggestion.strip()}")
+    if errors:
+        out += ["", f"WARNING: {len(errors)} model call(s) failed, so this review is incomplete:"] + [f"  - {e}" for e in errors]
+    if skipped:
+        out += ["", "Not reviewed (limits reached): " + "; ".join(skipped[:5])]
+    out += ["", f"Metrics: cost ${m.get('cost_usd', 0):.4f} of ${m.get('max_cost_usd', 0):.2f} | "
+                f"time {m.get('seconds', 0):.1f}s of {m.get('max_seconds', 0):.0f}s | model calls {m.get('llm_calls', 0)} | "
+                f"tokens {m.get('input_tokens', 0)} in / {m.get('output_tokens', 0)} out | dropped {sum(dropped.values())}"]
+    return redact_secrets("\n".join(out))
+
+
+def _safe_print(text: str) -> None:
+    """print() that cannot crash on a console encoding (e.g. cp1252) that lacks a character from the model."""
+    enc = getattr(sys.stdout, "encoding", None) or "utf-8"
+    print(text.encode(enc, "replace").decode(enc))
+
+
 class Publisher(Protocol):
-    def publish(self, meta: PRMeta, findings: list[Finding], summary: str, run_id: str) -> dict: ...
+    def publish(self, meta: PRMeta, findings: list[Finding], summary: str, run_id: str, extras: Optional[dict] = None) -> dict: ...
 
 
 class RecordingPublisher:
     def __init__(self):
         self.calls: list[dict] = []
 
-    def publish(self, meta, findings, summary, run_id):
+    def publish(self, meta, findings, summary, run_id, extras=None):
         rec = {"posted": len(findings), "summary": summary, "comments": [render_comment(f, run_id) for f in findings]}
         self.calls.append(rec)
         return {"posted": len(findings)}
 
 
 class StdoutPublisher:
-    def publish(self, meta, findings, summary, run_id):
-        print(summary)
-        for f in findings:
-            print(f"\n--- {f.path}:{f.line} [{f.severity.value}] ---\n{render_comment(f, run_id)}")
+    """Prints the review; never talks to GitHub. Used for --dry-run and --local, so skipping publication never means
+    skipping the output."""
+
+    def publish(self, meta, findings, summary, run_id, extras=None):
+        _safe_print(render_terminal(meta, findings, extras))
         return {"posted": 0, "dry_run": True}
 
 
@@ -71,7 +116,7 @@ class GitHubPublisher:
     def __init__(self, client: GitHubClient):
         self.c = client
 
-    def publish(self, meta, findings, summary, run_id):
+    def publish(self, meta, findings, summary, run_id, extras=None):
         repo, n = meta.repo, meta.number
         seen: set[str] = set()
         try:

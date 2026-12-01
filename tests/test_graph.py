@@ -81,7 +81,8 @@ def test_low_confidence_dropped_and_critic_rejects():
 
 def test_cost_ceiling_stops_review_and_reports_truncation():
     b = Scripted(usage=Usage(2_000_000, 0))  # each call "costs" $6
-    res = run("s03_domain_imports_infra", b, max_cost_usd=0.5)
+    # explicit prices: the project default is now $0 (free model), under which no call could ever exceed a ceiling
+    res = run("s03_domain_imports_infra", b, max_cost_usd=0.5, price_in_per_mtok=3.0, price_out_per_mtok=15.0)
     assert res.skipped and any("cost_ceiling" in s for s in res.skipped)
     assert res.metrics["stopped_by"] == "cost_ceiling"
     assert "truncated" in res.summary.lower()

@@ -17,7 +17,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 
 from pr_reviewer import tracing
-from pr_reviewer.backend import Backend
+from pr_reviewer.backend import Backend, BackendError
 from pr_reviewer.budget import Budget
 from pr_reviewer.citations import normalize_path, resolve
 from pr_reviewer.config import Settings
@@ -28,7 +28,7 @@ from pr_reviewer.prompts import ReviewUnit, build_critic_prompt, build_review_pr
 from pr_reviewer.publisher import Publisher, render_summary
 from pr_reviewer.rules import RuleSet, load_rules
 from pr_reviewer.sources import PRSource
-from pr_reviewer.static import run_static
+from pr_reviewer.static import redact_secrets, run_static
 
 
 class ReviewState(TypedDict, total=False):
@@ -59,6 +59,12 @@ class Ctx:
     publisher: Publisher
     settings: Settings
     budget: Budget
+
+
+def _err_text(e: Exception) -> str:
+    """One readable line for a failed model call. BackendError messages are already actionable; keys are scrubbed."""
+    msg = str(e) if isinstance(e, BackendError) else f"{type(e).__name__}: {e}"
+    return redact_secrets(msg)[:600]
 
 
 def _split_hunks(fd: FileDiff, max_chars: int) -> list[str]:
@@ -130,7 +136,7 @@ def build_graph(c: Ctx):
                                                  timeout=c.budget.remaining_seconds())
         except Exception as e:  # fail closed on this unit, keep reviewing others
             c.budget.settle(reserved, None)
-            return {"llm_errors": [f"{unit.path}: {type(e).__name__}: {str(e)[:200]}"], "skipped": [f"{unit.path}: llm_error"]}
+            return {"llm_errors": [f"{unit.path}: {_err_text(e)}"], "skipped": [f"{unit.path}: llm_error"]}
         c.budget.settle(reserved, usage)
         out = []
         for lf in (parsed.findings if parsed else []):
@@ -190,7 +196,7 @@ def build_graph(c: Ctx):
             parsed, usage = c.backend.structured(system, user, Critique, max_tokens=1500, timeout=c.budget.remaining_seconds())
         except Exception as e:
             c.budget.settle(reserved, None)
-            return {"llm_errors": [f"critic: {type(e).__name__}: {str(e)[:200]}"]}
+            return {"llm_errors": [f"critic: {_err_text(e)}"]}
         c.budget.settle(reserved, usage)
         reject = {v.index for v in (parsed.verdicts if parsed else []) if not v.keep}
         drop_ids = {id(llm_f[i]) for i in reject if 0 <= i < len(llm_f)}
@@ -204,7 +210,9 @@ def build_graph(c: Ctx):
         summary = render_summary(state["pr"], findings, c.budget.snapshot(), state.get("skipped", []), state.get("dropped", {}))
         if s.dry_run:
             return {"summary": summary, "published": {"dry_run": True}}
-        return {"summary": summary, "published": c.publisher.publish(state["pr"], findings, summary, state["run_id"])}
+        extras = {"metrics": c.budget.snapshot(), "skipped": state.get("skipped", []), "dropped": state.get("dropped", {}),
+                  "llm_errors": state.get("llm_errors", []), "backend": c.backend.name}
+        return {"summary": summary, "published": c.publisher.publish(state["pr"], findings, summary, state["run_id"], extras=extras)}
 
     g = StateGraph(ReviewState)
     for name, fn in [("load_pr", load_pr), ("parse_diff", parse), ("gather_context", gather_context),

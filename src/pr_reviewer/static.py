@@ -14,6 +14,9 @@ SECRET_PATTERNS = [
     ("GitHub token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}\b")),
     ("Slack token", re.compile(r"\bxox[abprs]-[A-Za-z0-9-]{10,}\b")),
     ("API secret key", re.compile(r"\b(sk|rk)_(live|test)_[A-Za-z0-9]{16,}\b")),
+    ("OpenRouter/Anthropic API key", re.compile(r"\bsk-(?:or|ant)-[A-Za-z0-9_-]{8,}")),
+    ("GitHub fine-grained token", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}")),
+    ("LangSmith API key", re.compile(r"\blsv2_(?:pt|sk)_[A-Za-z0-9_]{10,}")),
     ("credential assignment",
      re.compile(r"""(?i)\b\w*(api[_-]?key|secret|token|passwd|password)\w*\s*[:=]\s*["'][^"'\s]{8,}["']""")),
 ]
@@ -22,9 +25,18 @@ _NEW_ARROW = re.compile(r"^\s*export\s+(?:default\s+)?const\s+([A-Za-z]\w*)\s*(?
 _NEW_DEF = re.compile(r"^\s*(?:async\s+def|def|function|func|export\s+(?:async\s+)?function)\s+([A-Za-z]\w*)")
 
 
+def _mask(m: "re.Match") -> str:
+    s = m.group(0)
+    for q in ('"', "'"):  # NAME = "value": keep the name and quotes, hide only the value
+        i = s.find(q)
+        if i != -1 and s.endswith(q) and i < len(s) - 1:
+            return s[: i + 1] + "***REDACTED***" + q
+    return s[:4] + "***REDACTED***"  # bare token: keep a 4-character hint
+
+
 def redact_secrets(text: str) -> str:
     for _, rx in SECRET_PATTERNS:
-        text = rx.sub(lambda m: m.group(0)[:4] + "***REDACTED***", text)
+        text = rx.sub(_mask, text)
     return text
 
 

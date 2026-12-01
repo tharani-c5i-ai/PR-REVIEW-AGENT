@@ -12,6 +12,105 @@ ceilings**, and is **traced in LangSmith**.
 
 ---
 
+## Quick start (uv + PowerShell)
+
+### 1. Install
+```powershell
+cd D:\Agent
+uv sync --python 3.12 --extra dev      # creates .venv from uv.lock (the machine's default Python 3.15 is a beta without wheels)
+```
+
+### 2. Choose a review backend
+| Backend | Flag | Needs | What it does |
+|---|---|---|---|
+| none | `--backend none` | nothing | deterministic checks only (patterns, secrets, tests-required): free and instant |
+| OpenRouter | `--backend openrouter` | `OPENROUTER_API_KEY` | any OpenRouter model through its OpenAI-compatible API, including free `:free` models |
+| Anthropic | `--backend anthropic` | `ANTHROPIC_API_KEY` | Claude directly |
+| auto (default) | `--backend auto` | — | Anthropic if its key is set, else OpenRouter if its key is set, else none. `REVIEW_BACKEND` changes the default |
+
+### 3. Configure OpenRouter
+```powershell
+Copy-Item .env.example .env            # .env is git-ignored; never commit it
+notepad .env                           # paste your key on the OPENROUTER_API_KEY= line, set REVIEW_BACKEND=openrouter
+uv run pr-review check-backend         # verifies key, model id and prices WITHOUT running a model (costs nothing)
+```
+- **API key:** create one at <https://openrouter.ai/settings/keys>. It is read from the environment per call, never stored in
+  settings, and scrubbed from all terminal output and error messages.
+- **Model:** `REVIEW_OPENROUTER_MODEL` (OpenRouter naming, `provider/model`). Default `nvidia/nemotron-3-ultra-550b-a55b:free`.
+  Examples: `anthropic/claude-sonnet-5.5` ($2 in / $10 out per million tokens), `anthropic/claude-haiku-5.5` ($0.10 / $0.50).
+  `check-backend` lists the closest valid ids if yours is wrong. Browse all models at <https://openrouter.ai/models>.
+- **Prices:** set `REVIEW_PRICE_IN_PER_MTOK` / `REVIEW_PRICE_OUT_PER_MTOK` to the model's real prices: the per-review cost
+  ceiling is computed from them (use `0` / `0` for a free model).
+- **Fallback models:** `REVIEW_OPENROUTER_FALLBACK_MODELS=a/b:free,c/d` are tried in order if the primary has no credits, is
+  unknown, rate limited or down, so the agent does not depend on one model staying available.
+- **Structured output:** the agent asks for native JSON-schema output, then tool calling, then falls back to a plain "reply with JSON"
+  mode it parses itself, so models without structured-output support still work. A reply it cannot parse is an error, never a silent "no findings".
+- `REVIEW_MODEL` is only for `--backend anthropic` and must be an Anthropic id such as `claude-sonnet-5-5`.
+
+### 4. Run the tests and build the datasets
+```powershell
+uv run pytest -v                       # 126 tests; no network, no real .env, tracing off (see tests/conftest.py)
+uv run python eval\build_cases.py      # 21 Python PRs
+uv run python eval\synth_cases.py      # 66 synthetic PRs
+uv run python eval\ts_cases.py         # 21 TypeScript PRs for the c5i_02 fork
+```
+
+### 5. Review a PR
+```powershell
+# offline: deterministic checks only
+uv run pr-review review --local eval\cases_ts\ts_s05_hardcoded_token --base eval\ts_base --dry-run --backend none
+
+# AI-assisted: the model also reads the code against the repo's rules (needs a key; free models cost nothing)
+uv run pr-review review --local eval\cases_ts\ts_s01_bulk_create_unvalidated_status --base eval\ts_base --dry-run --backend openrouter
+
+# a real GitHub PR, print only
+uv run pr-review review --repo owner/repo --pr 7 --dry-run
+```
+**`--dry-run`** prints the complete review and **never posts to GitHub** (it never even builds the GitHub publisher). Without it, a
+GitHub review is posted as one `COMMENT` review. `--local` always prints. `--require-llm` exits with code 2 if no model is available or
+any model call fails (use it in CI so a broken key cannot look like a clean review).
+
+### 6. Read the output
+```
+PR review: tharani-c5i-ai/c5i_02#2005 - Add credit bureau lookup config
+Mode: deterministic checks only (no model)            <- which backend actually ran
+Nothing was posted to GitHub.
+
+Result: 1 finding(s): 1 critical                       <- or "NO FINDINGS - nothing to report."
+
+[CRITICAL] lib/config.ts:2   security | SEC-001       <- severity, file:line, category | rule id
+  Possible hard-coded secret (credential assignment)
+  Why:  ...explanation...
+  Code: export const CREDIT_BUREAU_API_TOKEN = "***REDACTED***";   <- secrets are masked
+  Fix:  ...suggestion (model findings)...
+
+Metrics: cost $0.0000 of $0.50 | time 1.8s of 180s | model calls 0 | tokens 0 in / 0 out | dropped 0
+```
+- **Severity:** critical (exploitable, secret leak) · high (likely bug / serious rule violation) · medium · low · info.
+- **Metrics:** cost is computed from your `REVIEW_PRICE_*` (so it is *virtual* for a free model if you left real prices set);
+  `dropped` counts findings removed for a bad citation, low confidence, duplication, or by the critic.
+- **`WARNING: N model call(s) failed`** means the review is incomplete: the message says what to do (credits, key, model id, rate limit).
+- **Evaluation metrics** (`uv run pr-review eval --cases eval/cases_synth --backend none`): *detection rate* = seeded defects found;
+  *false-finding rate* = clean PRs that got any finding; *citation accuracy* = findings pointing at the right file/line; plus cost and time
+  per review against the ceiling. A report that starts with **INVALID RUN** had failed model calls and must not be trusted.
+
+### 7. Troubleshooting
+| You see | Cause | Fix |
+|---|---|---|
+| `Insufficient OpenRouter credits ... (HTTP 402)` | paid model on an account that never bought credits | add credits at <https://openrouter.ai/settings/credits>, or use a `:free` model, or set `REVIEW_OPENROUTER_FALLBACK_MODELS` to one |
+| `OpenRouter rejected the API key (HTTP 401)` | wrong, revoked or mistyped key | recreate it, update `OPENROUTER_API_KEY` in `.env`, run `uv run pr-review check-backend` |
+| `does not recognise or cannot serve the model ... (HTTP 400/404)` | invalid or retired model id | `uv run pr-review check-backend` prints the closest valid ids; set `REVIEW_OPENROUTER_MODEL` |
+| `OpenRouter rate limit reached (HTTP 429)` | free models allow few requests per minute/day | wait, lower `REVIEW_MAX_LLM_CALLS`, add credits, or add a fallback model |
+| `the model produced no valid structured output in any mode` | the model ignores JSON instructions | choose another model (a larger one, or a Claude model) |
+| `REVIEW_MAX_SECONDS must be a number (for example 180) but is '180l'` | typo in `.env` (the message names the variable, the expected format and the bad value) | fix the value in `.env` |
+| `OPENROUTER_API_KEY is not set` | key missing from `.env` and the environment | add it; `.env` is read from the folder you run the command in |
+| `[WARN] REVIEW_PRICE_* are 3.0 / 15.0 but this model costs 0.00 / 0.00` | stale prices in `.env` | set the prices `check-backend` suggests |
+| each command shows `NativeCommandError` in PowerShell | PowerShell prints any stderr text (e.g. a LangSmith warning) as an error; the exit code is what counts | ignore, or add `2>$null` |
+| reviews take ~5 s longer | LangSmith tracing is on (`LANGSMITH_TRACING=true`) | set it to `false` for local experiments (`eval --backend none` already disables it) |
+| tests hang or call the network | should not happen: `tests/conftest.py` blocks non-local sockets and hides `.env` | run `uv run pytest -v` and report the first failing test |
+
+---
+
 ## 1. Project overview
 
 **What it is.** A command-line program (`pr-review`) that, given a pull request, produces a list of review comments.
@@ -329,11 +428,15 @@ commit. **Caveat:** GitHub has no "comment-only" scope; `pull-requests: write` a
 | Variable | Default | Meaning |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | — | model access (required for `--backend anthropic`) |
-| `OPENROUTER_API_KEY` / `REVIEW_OPENROUTER_MODEL` | — / `anthropic/claude-sonnet-5.5` | model access through OpenRouter (`--backend openrouter`; `auto` uses Anthropic first, then OpenRouter). Set `REVIEW_PRICE_*` to that model's real prices (sonnet-5.5: 2.0 in / 10.0 out; haiku-5.5: 0.10 / 0.50 per million tokens) |
-| `REVIEW_MODEL` | `claude-sonnet-5-5` | model id |
-| `REVIEW_PRICE_IN_PER_MTOK` / `REVIEW_PRICE_OUT_PER_MTOK` | 3.0 / 15.0 | **placeholder** prices for the cost ceiling — set real ones |
+| `REVIEW_BACKEND` | `auto` | `auto` / `openrouter` / `anthropic` / `none`; the `--backend` flag overrides it |
+| `OPENROUTER_API_KEY` | — | OpenRouter access (`--backend openrouter`) |
+| `OPENROUTER_BASE_URL` | `https://openrouter.ai/api/v1` | OpenAI-compatible endpoint (must start with http:// or https://) |
+| `REVIEW_OPENROUTER_MODEL` | `nvidia/nemotron-3-ultra-550b-a55b:free` | OpenRouter model id (`provider/model`) |
+| `REVIEW_OPENROUTER_FALLBACK_MODELS` | empty | comma-separated models tried if the primary is unavailable |
+| `REVIEW_MODEL` | `nvidia/nemotron-3-ultra-550b-a55b:free` | model id for `--backend anthropic` only; **must be set to an Anthropic id** (e.g. `claude-sonnet-5-5`) to use that backend |
+| `REVIEW_PRICE_IN_PER_MTOK` / `REVIEW_PRICE_OUT_PER_MTOK` | 0 / 0 | USD per million tokens for the cost ceiling; set the chosen model's real prices (`check-backend` suggests them) |
 | `REVIEW_MAX_COST_USD` / `REVIEW_MAX_SECONDS` / `REVIEW_MAX_LLM_CALLS` | 0.50 / 180 / 20 | per-review ceilings |
-| `REVIEW_MAX_FINDINGS` / `REVIEW_MIN_CONFIDENCE` / `REVIEW_MAX_FILES` / `REVIEW_CRITIC` | 15 / 0.6 / 25 / 1 | quality + size controls |
+| `REVIEW_MAX_FINDINGS` / `REVIEW_MIN_CONFIDENCE` / `REVIEW_MAX_FILES` / `REVIEW_CRITIC` | 15 / 0.6 / 25 / true | quality + size controls (`REVIEW_CRITIC` accepts true/false/1/0/yes/no) |
 | `LANGSMITH_TRACING` / `LANGSMITH_API_KEY` / `LANGSMITH_ENDPOINT` | — / — / `https://api.smith.langchain.com` | tracing |
 | `LANGSMITH_AGENT_ID` / `LANGSMITH_AGENT_ENVIRONMENT` | `pr-review-agent` / `local` (`ci` in CI) | where traces go. **Do not also set `LANGSMITH_PROJECT`** — the SDK then leaves calls untraced |
 | `GITHUB_TOKEN` / `GITHUB_REPOSITORY` | — | GitHub access / default repo |
@@ -347,17 +450,17 @@ Non-env defaults in `Settings`: `context_lines=25`, `max_unit_chars=24000`, `max
 
 **Build / dev commands** (PowerShell, from `D:\Agent`; Python 3.12 via uv — the machine's 3.15 is a beta without wheels)
 ```powershell
-uv venv --python 3.12 .venv
-uv pip install --python .venv\Scripts\python.exe -e ".[dev]"
-.venv\Scripts\python -m pytest -q                                   # 58 tests, no network
-.venv\Scripts\python eval\build_cases.py                            # Python eval set
-.venv\Scripts\python eval\synth_cases.py                            # synthetic set
-.venv\Scripts\python eval\ts_cases.py                               # TypeScript (c5i_02) set
-.venv\Scripts\pr-review review --local eval\cases_ts\ts_s05_hardcoded_token --base eval\ts_base --dry-run --backend none
-.venv\Scripts\pr-review eval --cases eval/cases_synth --backend none
-.venv\Scripts\pr-review eval --cases eval/cases_ts --base eval/ts_base --backend anthropic --limit 6   # needs key
-.venv\Scripts\pr-review permissions
-.venv\Scripts\pr-review review --repo owner/fork --pr 7 --dry-run   # real PR, print only
+uv sync --python 3.12 --extra dev
+uv run pytest -v                                                    # 126 tests, no network
+uv run python eval\build_cases.py                                   # Python eval set
+uv run python eval\synth_cases.py                                   # synthetic set
+uv run python eval\ts_cases.py                                      # TypeScript (c5i_02) set
+uv run pr-review review --local eval\cases_ts\ts_s05_hardcoded_token --base eval\ts_base --dry-run --backend none
+uv run pr-review eval --cases eval/cases_synth --backend none
+uv run pr-review eval --cases eval/cases_ts --base eval/ts_base --backend openrouter --limit 6   # needs OPENROUTER_API_KEY
+uv run pr-review check-backend                                      # verify OpenRouter key / model / prices, no cost
+uv run pr-review permissions
+uv run pr-review review --repo owner/fork --pr 7 --dry-run          # real PR, print only
 ```
 
 **Deployment (to a fork)**
