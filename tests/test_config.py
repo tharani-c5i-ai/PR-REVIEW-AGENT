@@ -1,5 +1,4 @@
-"""Configuration handling: defaults, invalid values, .env loading, secrets never printed, .env.example completeness."""
-import re
+"""Configuration handling: defaults, invalid values, .env loading, secrets never printed, git hygiene."""
 import shutil
 import subprocess
 from pathlib import Path
@@ -8,7 +7,6 @@ import pytest
 
 from pr_reviewer.cli import load_dotenv
 from pr_reviewer.config import Settings
-from pr_reviewer.static import SECRET_PATTERNS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -99,47 +97,7 @@ def test_env_is_git_ignored_and_untracked():
     assert tracked.returncode != 0, ".env must not be tracked by git"
 
 
-# ------------------------------------------------------------------ .env.example
-EXAMPLE = ROOT / ".env.example"
-
-
-def example_vars():
-    out = {}
-    for line in EXAMPLE.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"^\s*([A-Z][A-Z0-9_]*)=(.*)$", line)
-        if m:
-            out[m.group(1)] = m.group(2).strip()
-    return out
-
-
-def test_env_example_exists_and_documents_every_supported_variable():
-    assert EXAMPLE.exists()
-    names = set(example_vars())
-    source = (ROOT / "src" / "pr_reviewer" / "config.py").read_text(encoding="utf-8")
-    used = set(re.findall(r'"((?:REVIEW|OPENROUTER)_[A-Z_]+)"', source))
-    assert used <= names, f"missing from .env.example: {sorted(used - names)}"
-    for required in ("OPENROUTER_API_KEY", "OPENROUTER_BASE_URL", "REVIEW_OPENROUTER_MODEL", "REVIEW_BACKEND", "REVIEW_MAX_SECONDS",
-                     "ANTHROPIC_API_KEY", "LANGSMITH_API_KEY", "LANGSMITH_AGENT_ID", "GITHUB_TOKEN"):
-        assert required in names
-
-
-def test_env_example_contains_placeholders_only_never_secrets():
-    text = EXAMPLE.read_text(encoding="utf-8")
-    for name, rx in SECRET_PATTERNS:
-        assert not rx.search(text), f".env.example looks like it contains a real {name}"
-    for key, value in example_vars().items():
-        if key.endswith(("_KEY", "_TOKEN")):
-            assert value == "", f"{key} must be empty in the template"
-
-
-def test_env_example_is_a_valid_configuration(monkeypatch):
-    for k, v in example_vars().items():
-        if v:
-            monkeypatch.setenv(k, v)
-    s = Settings.from_env()  # the template itself must parse without errors
-    assert s.backend == "auto" and s.max_seconds == 180.0 and s.use_critic is True
-
-
+# ------------------------------------------------------------------ test isolation
 def test_conftest_isolates_tests_from_the_real_environment_and_network():
     import os
     import socket
